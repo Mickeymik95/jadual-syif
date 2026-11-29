@@ -6,8 +6,8 @@ import Header from "../components/Header";
 import Calendar from "../components/Calendar";
 import OtModal from "../components/OtModal";
 import SalaryModal from "../components/SalaryModal";
-
 import { getShiftData } from "../data/shifts";
+export const dynamic = "force-dynamic";
 
 const STORAGE_KEY = "jadual-syif-data-v4";
 

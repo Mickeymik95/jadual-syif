@@ -36,7 +36,7 @@ export default function AutoUpdate() {
 
     checkVersion();
 
-    const timer = setInterval(checkVersion, 30000);
+    const timer = setInterval(checkVersion, 10000);
 
     return () => clearInterval(timer);
   }, []);
