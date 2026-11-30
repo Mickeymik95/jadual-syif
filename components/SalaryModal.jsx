@@ -644,7 +644,7 @@ const gajiBersih = gajiKasar - kwsp - socso - eis - sukan ;
 ========================== */}
 <div className="mt-1 rounded-lg border border-blue-500 bg-blue-950/40 px-3 py-1 text-center">
   <div className="text-[10px] font-black uppercase tracking-wider text-red-400">
-    GAJI KASAR BULAN DEPAN [BELUM TOLAK PCB YA 🤣🙏]
+    GAJI KASAR BULAN DEPAN
   </div>
 
   <div className="text-xl font-black leading-tight text-white">
@@ -657,7 +657,7 @@ const gajiBersih = gajiKasar - kwsp - socso - eis - sukan ;
 ========================== */}
 <div className="mt-1 rounded-lg border border-blue-500 bg-blue-950/40 px-3 py-1 text-center">
   <div className="text-[10px] font-black uppercase tracking-wider text-green-400">
-    ANGGARAN GAJI BERSIH
+    ANGGARAN GAJI BERSIH [BELUM TOLAK PCB YA 🤣🙏]
   </div>
 
   <div className="text-xl font-black leading-tight text-white">
@@ -677,7 +677,7 @@ const gajiBersih = gajiKasar - kwsp - socso - eis - sukan ;
             border-t
             border-slate-800
             bg-slate-950
-            p-3
+            p-31
           "
         >
           <button
