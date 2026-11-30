@@ -176,7 +176,7 @@ const gajiBersih = gajiKasar - kwsp - socso - eis - sukan ;
             border-b
             border-blue-900/50
             bg-slate-950
-            px-4.5
+            px-4
             py-1
           "
         >
@@ -227,11 +227,10 @@ const gajiBersih = gajiKasar - kwsp - socso - eis - sukan ;
             flex-1
             flex-col
             justify-center
-            px-3
+            px-1
             py-2
           "
         >
-
           {/* =========================
               BASIC
           ========================== */}
@@ -255,6 +254,7 @@ const gajiBersih = gajiKasar - kwsp - socso - eis - sukan ;
                 uppercase
                 tracking-wide
                 text-blue-300
+                p-2
               "
             >
               MASUKKAN GAJI BASIC
