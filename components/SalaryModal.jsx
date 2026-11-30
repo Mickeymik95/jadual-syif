@@ -160,7 +160,7 @@ const gajiBersih = gajiKasar - kwsp - socso - eis - sukan ;
           h-full
           w-full
           flex-col
-          bg-slate-900
+          bg-slate-800
         "
       >
 
@@ -176,8 +176,8 @@ const gajiBersih = gajiKasar - kwsp - socso - eis - sukan ;
             border-b
             border-blue-900/50
             bg-slate-950
-            px-4
-            py-3
+            px-4.5
+            py-1
           "
         >
           <div>
@@ -190,7 +190,7 @@ const gajiBersih = gajiKasar - kwsp - socso - eis - sukan ;
                 text-blue-300
               "
             >
-              ANGGARAN GAJI KASAR
+            PENGIRAAN GAJI 🧮
             </h2>
           </div>
 
@@ -209,12 +209,12 @@ const gajiBersih = gajiKasar - kwsp - socso - eis - sukan ;
               bg-slate-800
               text-big
               font-black
-              text-slate-300
+              text-blue-300
               hover:bg-red-900
               hover:text-white
             "
           >
-            ✕
+            ❌
           </button>
         </div>
 
@@ -237,12 +237,12 @@ const gajiBersih = gajiKasar - kwsp - socso - eis - sukan ;
           ========================== */}
           <div
             className="
-              mb-2
+              mb-1
               rounded-xl
               border
-              border-blue-600
+              border-slate-800
               bg-slate-950
-              p-3
+              p-2
             "
           >
             <label
@@ -311,7 +311,7 @@ const gajiBersih = gajiKasar - kwsp - socso - eis - sukan ;
           </div>
 
           {/* =========================
-              PECAHAN GAJI
+              PECAHAN GAJI GAJI MASUK
           ========================== */}
           <div
             className="
@@ -319,16 +319,16 @@ const gajiBersih = gajiKasar - kwsp - socso - eis - sukan ;
               border
               border-slate-800
               bg-slate-950
-              p-3
+              p-2
             "
           >
             <div
               className="
-                mb-2
+                mb-1
                 border-b
                 border-slate-800
                 pb-2
-                text-[9px]
+                text-[10px]
                 font-black
                 uppercase
                 tracking-widest
@@ -338,10 +338,11 @@ const gajiBersih = gajiKasar - kwsp - socso - eis - sukan ;
               PECAHAN GAJI
             </div>
 
-            {/* BASIC */}
+            <div className="rounded-lg border border-slate-800 bg-slate-900 px-3 pt-2 mb-1.5">
+
+                   {/* BASIC */}
             <div
               className="
-                mb-1.5
                 flex
                 items-center
                 justify-between
@@ -371,7 +372,6 @@ const gajiBersih = gajiKasar - kwsp - socso - eis - sukan ;
             {/* ELAUN SYIF */}
             <div
               className="
-                mb-1.5
                 flex
                 items-center
                 justify-between
@@ -401,7 +401,7 @@ const gajiBersih = gajiKasar - kwsp - socso - eis - sukan ;
             {/* ELAUN DOBI */}
             <div
               className="
-                mb-2
+                mb-1
                 flex
                 items-center
                 justify-between
@@ -427,6 +427,10 @@ const gajiBersih = gajiKasar - kwsp - socso - eis - sukan ;
                 {money(ELAUN_DOBI)}
               </span>
             </div>
+
+            </div>
+
+     
 
             {/* =====================
                 OT NORMAL
@@ -590,59 +594,11 @@ const gajiBersih = gajiKasar - kwsp - socso - eis - sukan ;
                 Rate {money(rateOtPh)} × {jumlahOtPh} J
               </div>
             </div>
-                    
 
-{/* =========================
-    POTONGAN
-========================== */}
-<div className="rounded-lg border border-slate-800 bg-slate-900 px-3 py-1.5 mt-2 space-y-1">
-
-  <span className="block text-[10px] font-bold text-red-500">
-    POTONGAN
-  </span>
-
-  {/* ROW 1 - KWSP */}
-  <div className="flex justify-between items-center leading-tight">
-    <span className="text-[10px] font-bold text-slate-300">KWSP</span>
-    <span className="text-[10px] font-black text-white">
-      RM {kwsp.toFixed(2)}
-    </span>
-  </div>
-
-  {/* ROW 2 - SOCSO */}
-  <div className="flex justify-between items-center leading-tight">
-    <span className="text-[10px] font-bold text-slate-300">SOCSO</span>
-    <span className="text-[10px] font-black text-white">RM {socso.toFixed(2)}</span>
-  </div>
-
-  {/* ROW 3 - EIS */}
-  <div className="flex justify-between items-center leading-tight">
-    <span className="text-[10px] font-bold text-slate-300">EIS</span>
-    <span className="text-[10px] font-black text-white">RM {eis.toFixed(2)}</span>
-  </div>
-
-  {/* ROW 4 - PCB */}
-  <div className="flex justify-between items-center leading-tight">
-    <span className="text-[10px] font-bold text-slate-300">PCB</span>
-    <span className="text-[10px] font-black text-white">RM (Maaf LHDN tiada rumus tetap 🤗)</span>
-  </div>
-
-  {/* ROW 5 - KELAB SUKAN */}
-  <div className="flex justify-between items-center leading-tight">
-    <span className="text-[10px] font-bold text-slate-300">KELAB SUKAN</span>
-    <span className="text-[10px] font-black text-white">RM {sukan.toFixed(2)}</span>
-  </div>
-
-</div>
-
-
-          </div>
-
-          
-{/* =========================
+            {/* =========================
     GAJI KASAR
 ========================== */}
-<div className="mt-1 rounded-lg border border-blue-500 bg-blue-950/40 px-3 py-1 text-center">
+<div className="mt-1.5 rounded-lg  px-3 py-1 text-center">
   <div className="text-[10px] font-black uppercase tracking-wider text-red-400">
     GAJI KASAR BULAN DEPAN
   </div>
@@ -650,57 +606,88 @@ const gajiBersih = gajiKasar - kwsp - socso - eis - sukan ;
   <div className="text-xl font-black leading-tight text-white">
     {money(gajiKasar)}
   </div>
+</div>  
+                     
+          </div>
+
+
+{/* =========================
+              PECAHAN GAJI
+          ========================== */}
+          <div
+            className="
+              rounded-xl
+              border
+              border-slate-800
+              bg-slate-950
+              p-2
+              mt-1
+              h-auto
+            "
+          >
+
+          {/* =========================
+    POTONGAN
+========================== */}
+  <span className="block text-[10px] font-bold text-red-500 tracking-widest">
+    POTONGAN
+  </span>
+<div className="rounded-lg border border-slate-800 bg-slate-900 px-3 py-2 mt-1 space-y-1">
+
+  {/* ROW 1 - KWSP */}
+  <div className="flex justify-between items-center leading-tight">
+    <span className="text-[10px] font-bold  text-white">KWSP</span>
+    <span className="text-[10px] font-black text-white">
+      RM {kwsp.toFixed(2)}
+    </span>
+  </div>
+
+  {/* ROW 2 - SOCSO */}
+  <div className="flex justify-between items-center leading-tight">
+    <span className="text-[10px] font-bold  text-white">SOCSO</span>
+    <span className="text-[10px] font-black text-white">RM {socso.toFixed(2)}</span>
+  </div>
+
+  {/* ROW 3 - EIS */}
+  <div className="flex justify-between items-center leading-tight">
+    <span className="text-[10px] font-bold  text-white">EIS</span>
+    <span className="text-[10px] font-black text-white">RM {eis.toFixed(2)}</span>
+  </div>
+
+  {/* ROW 4 - PCB */}
+  <div className="flex justify-between items-center leading-tight">
+    <span className="text-[10px] font-bold  text-white">PCB</span>
+    <span className="text-[10px] font-black text-white">RM (Maaf LHDN tiada rumus tetap 🤗)</span>
+  </div>
+
+  {/* ROW 5 - KELAB SUKAN */}
+  <div className="flex justify-between items-center leading-tight">
+    <span className="text-[10px] font-bold text-white">KELAB SUKAN</span>
+    <span className="text-[10px] font-black text-white">RM {sukan.toFixed(2)}</span>
+  </div>
+
 </div>
 
 {/* =========================
     GAJI BERSIH
 ========================== */}
-<div className="mt-1 rounded-lg border border-blue-500 bg-blue-950/40 px-3 py-1 text-center">
+<div className="mt-1.5 rounded-lg  px-3 py-1 text-center">
   <div className="text-[10px] font-black uppercase tracking-wider text-green-400">
-    ANGGARAN GAJI BERSIH [BELUM TOLAK PCB YA 🤣🙏]
+    ANGGARAN GAJI BERSIH
   </div>
 
   <div className="text-xl font-black leading-tight text-white">
     {money(gajiBersih)}
   </div>
+  <div className="text-[10px] font-black uppercase tracking-wider text-slate-400">
+  </div>
 </div>
 
 
-        </div>
+          </div>
 
-        {/* =========================
-            FOOTER
-        ========================== */}
-        <div
-          className="
-            shrink-0
-            border-t
-            border-slate-800
-            bg-slate-950
-            p-31
-          "
-        >
-          <button
-            type="button"
-            onClick={onClose}
-            className="
-              w-full
-              rounded-xl
-              border
-              border-blue-700
-              bg-blue-900
-              py-2.5
-              text-xs
-              font-black
-              uppercase
-              text-white
-              hover:bg-blue-800
-            "
-          >
-            TUTUP
-          </button>
-        </div>
 
+        </div>
       </div>
     </div>
   );
