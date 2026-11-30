@@ -1,0 +1,468 @@
+{
+  "rujukan": "Jadual Ketiga KWSP - Kadar Caruman Bulanan",
+  "kegunaan": "Potongan caruman pekerja sahaja",
+  "mata_wang": "MYR",
+  "nota": "Nilai disalin daripada jadual yang diberikan pengguna. Syer majikan dan jumlah caruman tidak dimasukkan.",
+  "jadual": [
+    {
+      "gaji_min": 1580.01,
+      "gaji_maks": 1600.0,
+      "caruman_pekerja": 176.0
+    },
+    {
+      "gaji_min": 1600.01,
+      "gaji_maks": 1620.0,
+      "caruman_pekerja": 179.0
+    },
+    {
+      "gaji_min": 1620.01,
+      "gaji_maks": 1640.0,
+      "caruman_pekerja": 181.0
+    },
+    {
+      "gaji_min": 1640.01,
+      "gaji_maks": 1660.0,
+      "caruman_pekerja": 183.0
+    },
+    {
+      "gaji_min": 1660.01,
+      "gaji_maks": 1680.0,
+      "caruman_pekerja": 185.0
+    },
+    {
+      "gaji_min": 1680.01,
+      "gaji_maks": 1700.0,
+      "caruman_pekerja": 187.0
+    },
+    {
+      "gaji_min": 1700.01,
+      "gaji_maks": 1720.0,
+      "caruman_pekerja": 190.0
+    },
+    {
+      "gaji_min": 1720.01,
+      "gaji_maks": 1740.0,
+      "caruman_pekerja": 192.0
+    },
+    {
+      "gaji_min": 1740.01,
+      "gaji_maks": 1760.0,
+      "caruman_pekerja": 194.0
+    },
+    {
+      "gaji_min": 1760.01,
+      "gaji_maks": 1780.0,
+      "caruman_pekerja": 196.0
+    },
+    {
+      "gaji_min": 1780.01,
+      "gaji_maks": 1800.0,
+      "caruman_pekerja": 198.0
+    },
+    {
+      "gaji_min": 1800.01,
+      "gaji_maks": 1820.0,
+      "caruman_pekerja": 201.0
+    },
+    {
+      "gaji_min": 1820.01,
+      "gaji_maks": 1840.0,
+      "caruman_pekerja": 203.0
+    },
+    {
+      "gaji_min": 1840.01,
+      "gaji_maks": 1860.0,
+      "caruman_pekerja": 205.0
+    },
+    {
+      "gaji_min": 1860.01,
+      "gaji_maks": 1880.0,
+      "caruman_pekerja": 207.0
+    },
+    {
+      "gaji_min": 1880.01,
+      "gaji_maks": 1900.0,
+      "caruman_pekerja": 209.0
+    },
+    {
+      "gaji_min": 1900.01,
+      "gaji_maks": 1920.0,
+      "caruman_pekerja": 212.0
+    },
+    {
+      "gaji_min": 1920.01,
+      "gaji_maks": 1940.0,
+      "caruman_pekerja": 214.0
+    },
+    {
+      "gaji_min": 1940.01,
+      "gaji_maks": 1960.0,
+      "caruman_pekerja": 216.0
+    },
+    {
+      "gaji_min": 1960.01,
+      "gaji_maks": 1980.0,
+      "caruman_pekerja": 218.0
+    },
+    {
+      "gaji_min": 1980.01,
+      "gaji_maks": 2000.0,
+      "caruman_pekerja": 220.0
+    },
+    {
+      "gaji_min": 2000.01,
+      "gaji_maks": 2020.0,
+      "caruman_pekerja": 223.0
+    },
+    {
+      "gaji_min": 2020.01,
+      "gaji_maks": 2040.0,
+      "caruman_pekerja": 225.0
+    },
+    {
+      "gaji_min": 2040.01,
+      "gaji_maks": 2060.0,
+      "caruman_pekerja": 227.0
+    },
+    {
+      "gaji_min": 2060.01,
+      "gaji_maks": 2080.0,
+      "caruman_pekerja": 229.0
+    },
+    {
+      "gaji_min": 2080.01,
+      "gaji_maks": 2100.0,
+      "caruman_pekerja": 231.0
+    },
+    {
+      "gaji_min": 2100.01,
+      "gaji_maks": 2120.0,
+      "caruman_pekerja": 234.0
+    },
+    {
+      "gaji_min": 2120.01,
+      "gaji_maks": 2140.0,
+      "caruman_pekerja": 236.0
+    },
+    {
+      "gaji_min": 2140.01,
+      "gaji_maks": 2160.0,
+      "caruman_pekerja": 238.0
+    },
+    {
+      "gaji_min": 2160.01,
+      "gaji_maks": 2180.0,
+      "caruman_pekerja": 240.0
+    },
+    {
+      "gaji_min": 2180.01,
+      "gaji_maks": 2200.0,
+      "caruman_pekerja": 242.0
+    },
+    {
+      "gaji_min": 2200.01,
+      "gaji_maks": 2220.0,
+      "caruman_pekerja": 245.0
+    },
+    {
+      "gaji_min": 2220.01,
+      "gaji_maks": 2240.0,
+      "caruman_pekerja": 247.0
+    },
+    {
+      "gaji_min": 2240.01,
+      "gaji_maks": 2260.0,
+      "caruman_pekerja": 249.0
+    },
+    {
+      "gaji_min": 2260.01,
+      "gaji_maks": 2280.0,
+      "caruman_pekerja": 251.0
+    },
+    {
+      "gaji_min": 2280.01,
+      "gaji_maks": 2300.0,
+      "caruman_pekerja": 253.0
+    },
+    {
+      "gaji_min": 2300.01,
+      "gaji_maks": 2320.0,
+      "caruman_pekerja": 256.0
+    },
+    {
+      "gaji_min": 2320.01,
+      "gaji_maks": 2340.0,
+      "caruman_pekerja": 258.0
+    },
+    {
+      "gaji_min": 2340.01,
+      "gaji_maks": 2360.0,
+      "caruman_pekerja": 260.0
+    },
+    {
+      "gaji_min": 2360.01,
+      "gaji_maks": 2380.0,
+      "caruman_pekerja": 262.0
+    },
+    {
+      "gaji_min": 2380.01,
+      "gaji_maks": 2400.0,
+      "caruman_pekerja": 264.0
+    },
+    {
+      "gaji_min": 2400.01,
+      "gaji_maks": 2420.0,
+      "caruman_pekerja": 267.0
+    },
+    {
+      "gaji_min": 2420.01,
+      "gaji_maks": 2440.0,
+      "caruman_pekerja": 269.0
+    },
+    {
+      "gaji_min": 2440.01,
+      "gaji_maks": 2460.0,
+      "caruman_pekerja": 271.0
+    },
+    {
+      "gaji_min": 2460.01,
+      "gaji_maks": 2480.0,
+      "caruman_pekerja": 273.0
+    },
+    {
+      "gaji_min": 2480.01,
+      "gaji_maks": 2500.0,
+      "caruman_pekerja": 275.0
+    },
+    {
+      "gaji_min": 2500.01,
+      "gaji_maks": 2520.0,
+      "caruman_pekerja": 278.0
+    },
+    {
+      "gaji_min": 2520.01,
+      "gaji_maks": 2540.0,
+      "caruman_pekerja": 280.0
+    },
+    {
+      "gaji_min": 2540.01,
+      "gaji_maks": 2560.0,
+      "caruman_pekerja": 282.0
+    },
+    {
+      "gaji_min": 2560.01,
+      "gaji_maks": 2580.0,
+      "caruman_pekerja": 284.0
+    },
+    {
+      "gaji_min": 2580.01,
+      "gaji_maks": 2600.0,
+      "caruman_pekerja": 286.0
+    },
+    {
+      "gaji_min": 2600.01,
+      "gaji_maks": 2620.0,
+      "caruman_pekerja": 289.0
+    },
+    {
+      "gaji_min": 2620.01,
+      "gaji_maks": 2640.0,
+      "caruman_pekerja": 291.0
+    },
+    {
+      "gaji_min": 2640.01,
+      "gaji_maks": 2660.0,
+      "caruman_pekerja": 293.0
+    },
+    {
+      "gaji_min": 2660.01,
+      "gaji_maks": 2680.0,
+      "caruman_pekerja": 295.0
+    },
+    {
+      "gaji_min": 2680.01,
+      "gaji_maks": 2700.0,
+      "caruman_pekerja": 297.0
+    },
+    {
+      "gaji_min": 2700.01,
+      "gaji_maks": 2720.0,
+      "caruman_pekerja": 300.0
+    },
+    {
+      "gaji_min": 2720.01,
+      "gaji_maks": 2740.0,
+      "caruman_pekerja": 302.0
+    },
+    {
+      "gaji_min": 2740.01,
+      "gaji_maks": 2760.0,
+      "caruman_pekerja": 304.0
+    },
+    {
+      "gaji_min": 2760.01,
+      "gaji_maks": 2780.0,
+      "caruman_pekerja": 306.0
+    },
+    {
+      "gaji_min": 2780.01,
+      "gaji_maks": 2800.0,
+      "caruman_pekerja": 308.0
+    },
+    {
+      "gaji_min": 2800.01,
+      "gaji_maks": 2820.0,
+      "caruman_pekerja": 311.0
+    },
+    {
+      "gaji_min": 2820.01,
+      "gaji_maks": 2840.0,
+      "caruman_pekerja": 313.0
+    },
+    {
+      "gaji_min": 2840.01,
+      "gaji_maks": 2860.0,
+      "caruman_pekerja": 315.0
+    },
+    {
+      "gaji_min": 2860.01,
+      "gaji_maks": 2880.0,
+      "caruman_pekerja": 317.0
+    },
+    {
+      "gaji_min": 2880.01,
+      "gaji_maks": 2900.0,
+      "caruman_pekerja": 319.0
+    },
+    {
+      "gaji_min": 2900.01,
+      "gaji_maks": 2920.0,
+      "caruman_pekerja": 322.0
+    },
+    {
+      "gaji_min": 2920.01,
+      "gaji_maks": 2940.0,
+      "caruman_pekerja": 324.0
+    },
+    {
+      "gaji_min": 2940.01,
+      "gaji_maks": 2960.0,
+      "caruman_pekerja": 326.0
+    },
+    {
+      "gaji_min": 2960.01,
+      "gaji_maks": 2980.0,
+      "caruman_pekerja": 328.0
+    },
+    {
+      "gaji_min": 2980.01,
+      "gaji_maks": 3000.0,
+      "caruman_pekerja": 330.0
+    },
+    {
+      "gaji_min": 3000.01,
+      "gaji_maks": 3020.0,
+      "caruman_pekerja": 333.0
+    },
+    {
+      "gaji_min": 3020.01,
+      "gaji_maks": 3040.0,
+      "caruman_pekerja": 335.0
+    },
+    {
+      "gaji_min": 3040.01,
+      "gaji_maks": 3060.0,
+      "caruman_pekerja": 337.0
+    },
+    {
+      "gaji_min": 3060.01,
+      "gaji_maks": 3080.0,
+      "caruman_pekerja": 339.0
+    },
+    {
+      "gaji_min": 3080.01,
+      "gaji_maks": 3100.0,
+      "caruman_pekerja": 341.0
+    },
+    {
+      "gaji_min": 3100.01,
+      "gaji_maks": 3120.0,
+      "caruman_pekerja": 344.0
+    },
+    {
+      "gaji_min": 3120.01,
+      "gaji_maks": 3140.0,
+      "caruman_pekerja": 346.0
+    },
+    {
+      "gaji_min": 3140.01,
+      "gaji_maks": 3160.0,
+      "caruman_pekerja": 348.0
+    },
+    {
+      "gaji_min": 3160.01,
+      "gaji_maks": 3180.0,
+      "caruman_pekerja": 350.0
+    },
+    {
+      "gaji_min": 3180.01,
+      "gaji_maks": 3200.0,
+      "caruman_pekerja": 352.0
+    },
+    {
+      "gaji_min": 3200.01,
+      "gaji_maks": 3220.0,
+      "caruman_pekerja": 355.0
+    },
+    {
+      "gaji_min": 3220.01,
+      "gaji_maks": 3240.0,
+      "caruman_pekerja": 357.0
+    },
+    {
+      "gaji_min": 3240.01,
+      "gaji_maks": 3260.0,
+      "caruman_pekerja": 359.0
+    },
+    {
+      "gaji_min": 3260.01,
+      "gaji_maks": 3280.0,
+      "caruman_pekerja": 361.0
+    },
+    {
+      "gaji_min": 3280.01,
+      "gaji_maks": 3300.0,
+      "caruman_pekerja": 363.0
+    },
+    {
+      "gaji_min": 3300.01,
+      "gaji_maks": 3320.0,
+      "caruman_pekerja": 366.0
+    },
+    {
+      "gaji_min": 3320.01,
+      "gaji_maks": 3340.0,
+      "caruman_pekerja": 368.0
+    },
+    {
+      "gaji_min": 3340.01,
+      "gaji_maks": 3360.0,
+      "caruman_pekerja": 370.0
+    },
+    {
+      "gaji_min": 3360.01,
+      "gaji_maks": 3380.0,
+      "caruman_pekerja": 372.0
+    },
+    {
+      "gaji_min": 3380.01,
+      "gaji_maks": 3400.0,
+      "caruman_pekerja": 374.0
+    },
+    {
+      "gaji_min": 3400.01,
+      "gaji_maks": 3420.0,
+      "caruman_pekerja": 377.0
+    }
+  ]
+}

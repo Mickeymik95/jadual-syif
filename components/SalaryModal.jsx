@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import jadualKWSP from "../data/kwsp.json";
 
 const ELAUN_DOBI = 60;
 
@@ -104,6 +105,29 @@ export default function SalaryModal({
     otNormal +
     kerjaPh +
     otPh;
+
+    const gajikwsp =
+    basicValue +
+    elaunSyif +
+    ELAUN_DOBI;
+  
+const socso = gajiKasar * 1.25 / 100;
+const eis = gajiKasar * 0.20 / 100;
+const sukan = 2;
+
+// Cari julat gaji dalam JSON
+const rekodKWSP = jadualKWSP.jadual.find(item =>
+    gajikwsp >= item.gaji_min &&
+    gajikwsp <= item.gaji_maks
+);
+
+// Ambil caruman pekerja
+const kwsp = rekodKWSP
+    ? rekodKWSP.caruman_pekerja
+    : 0;
+
+// Tolak caruman daripada gaji
+const gajiBersih = gajiKasar - kwsp;
 
   // ==============================
   // INPUT BASIC
@@ -566,46 +590,81 @@ export default function SalaryModal({
                 Rate {money(rateOtPh)} × {jumlahOtPh} J
               </div>
             </div>
+                    
+
+{/* =========================
+    POTONGAN
+========================== */}
+<div className="rounded-lg border border-slate-800 bg-slate-900 px-3 py-1.5 mt-2 space-y-1">
+
+  <span className="block text-[10px] font-bold text-red-500">
+    POTONGAN
+  </span>
+
+  {/* ROW 1 - KWSP */}
+  <div className="flex justify-between items-center leading-tight">
+    <span className="text-[10px] font-bold text-slate-300">KWSP</span>
+    <span className="text-[10px] font-black text-white">
+      RM {kwsp.toFixed(2)}
+    </span>
+  </div>
+
+  {/* ROW 2 - SOCSO */}
+  <div className="flex justify-between items-center leading-tight">
+    <span className="text-[10px] font-bold text-slate-300">SOCSO</span>
+    <span className="text-[10px] font-black text-white">RM {socso.toFixed(2)}</span>
+  </div>
+
+  {/* ROW 3 - EIS */}
+  <div className="flex justify-between items-center leading-tight">
+    <span className="text-[10px] font-bold text-slate-300">EIS</span>
+    <span className="text-[10px] font-black text-white">RM {eis.toFixed(2)}</span>
+  </div>
+
+  {/* ROW 4 - PCB */}
+  <div className="flex justify-between items-center leading-tight">
+    <span className="text-[10px] font-bold text-slate-300">PCB</span>
+    <span className="text-[10px] font-black text-white">RM (Maaf LHDN tiada rumus tetap 🤗)</span>
+  </div>
+
+  {/* ROW 5 - KELAB SUKAN */}
+  <div className="flex justify-between items-center leading-tight">
+    <span className="text-[10px] font-bold text-slate-300">KELAB SUKAN</span>
+    <span className="text-[10px] font-black text-white">RM {sukan.toFixed(2)}</span>
+  </div>
+
+</div>
+
+
           </div>
 
-          {/* =========================
-              GAJI KASAR
-          ========================== */}
-          <div
-            className="
-              mt-2
-              rounded-xl
-              border
-              border-blue-500
-              bg-blue-950/40
-              px-4
-              py-3
-              text-center
-            "
-          >
-            <div
-              className="
-                text-[12px]
-                font-black
-                uppercase
-                tracking-widest
-                text-red-400
-              "
-            >
-              GAJI KASAR BULAN DEPAN
-            </div>
+          
+{/* =========================
+    GAJI KASAR
+========================== */}
+<div className="mt-1 rounded-lg border border-blue-500 bg-blue-950/40 px-3 py-1 text-center">
+  <div className="text-[10px] font-black uppercase tracking-wider text-red-400">
+    GAJI KASAR BULAN DEPAN
+  </div>
 
-            <div
-              className="
-                mt-0.5
-                text-2xl
-                font-black
-                text-white
-              "
-            >
-              {money(gajiKasar)}
-            </div>
-          </div>
+  <div className="text-xl font-black leading-tight text-white">
+    {money(gajiKasar)}
+  </div>
+</div>
+
+{/* =========================
+    GAJI BERSIH
+========================== */}
+<div className="mt-1 rounded-lg border border-blue-500 bg-blue-950/40 px-3 py-1 text-center">
+  <div className="text-[10px] font-black uppercase tracking-wider text-green-400">
+    ANGGARAN GAJI BERSIH
+  </div>
+
+  <div className="text-xl font-black leading-tight text-white">
+    {money(gajiBersih)}
+  </div>
+</div>
+
 
         </div>
 
