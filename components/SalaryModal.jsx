@@ -127,7 +127,7 @@ const kwsp = rekodKWSP
     : 0;
 
 // Tolak caruman daripada gaji
-const gajiBersih = gajiKasar - kwsp;
+const gajiBersih = gajiKasar - kwsp - socso - eis - sukan ;
 
   // ==============================
   // INPUT BASIC
