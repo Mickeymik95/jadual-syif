@@ -7,6 +7,7 @@ import Calendar from "../components/Calendar";
 import OtModal from "../components/OtModal";
 import SalaryModal from "../components/SalaryModal";
 import { getShiftData } from "../data/shifts";
+import Footer from "@/components/Footer";
 export const dynamic = "force-dynamic";
 
 const STORAGE_KEY = "jadual-syif-data-v4";
@@ -546,6 +547,8 @@ Semua syif dan OT Sambung bulan ini akan dipadam.`
         min-h-screen
         bg-slate-950
         text-white
+        pb-8
+        w-auto
       "
     >
       <Header
@@ -588,6 +591,7 @@ Semua syif dan OT Sambung bulan ini akan dipadam.`
         onClose={() => setSalaryModalOpen(false)}
         summary={summary}
       />
+      <Footer />
     </main>
   );
 }

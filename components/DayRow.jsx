@@ -98,7 +98,7 @@ export default function DayRow({
       shift === "OFF" ||
       shift === "REST"
     ) {
-      return "bg-slate-400 border-slate-400 text-black";
+      return "bg-slate-300 border-slate-300 text-black";
     }
     return "bg-slate-950 border-slate-950 text-white";
 
