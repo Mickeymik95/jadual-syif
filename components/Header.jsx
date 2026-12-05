@@ -265,7 +265,7 @@ const otLebihKurang = (() => {
       <div className="text-[10px] font-bold text-white-500">
         OT NORMAL
       </div>
-      <div className="flex items-center gap-5">
+      <div className="flex items-center justify-between gap-1">
   <div className="text-[10px] font-black text-cyan-400">
     {summary.otNormal} Jam
   </div>
