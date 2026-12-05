@@ -2,7 +2,6 @@
 
 export default function Header({
   summary,
-  onReset,
   onOpenSalary,
   months,
   selectedMonth,
@@ -12,11 +11,23 @@ export default function Header({
     Number(summary.otNormal || 0) +
     Number(summary.otPh || 0);
 
-  const jumlahOtDisplay = Number(
-    jumlahOt.toFixed(1)
-  );
+const otLebihKurang = (() => {
+  const ot = Number(summary.otNormal || 0);
 
-  const otLebih104 = Number(summary.otNormal || 0) > 104;
+  if (ot === 0) return null;
+
+  if (ot > 104) {
+    return {
+      text: `⚠️ OT LEBIH 104 JAM`,
+      color: "text-red-400"
+    };
+  }
+
+  return {
+    text: `BAKI OT : ${104 - ot} JAM`,
+    color: "text-emerald-400"
+  };
+})();
 
   return (
     <section
@@ -254,24 +265,25 @@ export default function Header({
       <div className="text-[10px] font-bold text-white-500">
         OT NORMAL
       </div>
-      <div className="text-[10px] font-black text-cyan-400">
-        {summary.otNormal} Jam
-      </div>
-      {/* AMARAN */}
-      {otLebih104 && (
-        <div
-          className="
-            animate-pulse
-            whitespace-nowrap
-            text-[9px]
-            font-black
-            uppercase
-            text-red-400
-          "
-        >
-          ⚠️ OT NORMAL LEBIH 104 JAM
-        </div>
-      )}
+      <div className="flex items-center gap-5">
+  <div className="text-[10px] font-black text-cyan-400">
+    {summary.otNormal} Jam
+  </div>
+
+  {otLebihKurang && (
+    <div className={`
+      mt-0.5
+      whitespace-nowrap
+      text-[8px]
+      font-black
+      uppercase
+      animate-pulse
+      ${otLebihKurang.color}
+    `}>
+      {otLebihKurang.text}
+    </div>
+  )}
+</div>
     </div>
 
     {/* OT PH */}

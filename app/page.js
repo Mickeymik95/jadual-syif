@@ -493,42 +493,6 @@ export default function Home() {
   }
 
   // =========================================
-  // RESET BULAN INI SAHAJA
-  // =========================================
-
-  function resetAllData() {
-    const confirmReset = window.confirm(
-      `RESET DATA BULAN ${
-        MONTHS[selectedMonthDetails.month]
-      }?
-
-Semua syif dan OT Sambung bulan ini akan dipadam.`
-    );
-
-    if (!confirmReset) {
-      return;
-    }
-
-    setMonthData((prev) => ({
-      ...prev,
-
-      [selectedMonth]: {
-        shifts: {},
-
-        otSambung: {},
-      },
-    }));
-
-    setSelectedDay(null);
-
-    setOtType("");
-
-    setOtHours("");
-
-    alert(`Data bulan ${MONTHS[selectedMonthDetails.month]} telah direset.`);
-  }
-
-  // =========================================
   // HARI MODAL
   // =========================================
 
@@ -553,7 +517,6 @@ Semua syif dan OT Sambung bulan ini akan dipadam.`
     >
       <Header
         summary={summary}
-        onReset={resetAllData}
         onOpenSalary={() => setSalaryModalOpen(true)}
         months={monthOptions}
         selectedMonth={selectedMonth}
