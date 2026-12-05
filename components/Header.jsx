@@ -274,7 +274,7 @@ const otLebihKurang = (() => {
     <div className={`
       mt-0.5
       whitespace-nowrap
-      text-[8px]
+      text-[9px]
       font-black
       uppercase
       animate-pulse
