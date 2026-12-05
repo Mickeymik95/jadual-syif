@@ -272,7 +272,6 @@ const otLebihKurang = (() => {
 
   {otLebihKurang && (
     <div className={`
-      mt-0.5
       whitespace-nowrap
       text-[9px]
       font-black
