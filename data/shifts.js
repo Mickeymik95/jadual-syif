@@ -5,7 +5,7 @@ export const SHIFT_OPTIONS = [
   },
   {
     value: "OD DS",
-    label: "OD PAGI (0630 - 0700)",
+    label: "OD PAGI (0630 - 1900)",
   },
   {
     value: "NS",
