@@ -1,19 +1,19 @@
 export const SHIFT_OPTIONS = [
   {
     value: "DS",
-    label: "PAGI / 0700 - 1500",
+    label: "PAGI (0700 - 1500)",
   },
   {
     value: "OD DS",
-    label: "OD PAGI / 0630 - 0700",
+    label: "OD PAGI (0630 - 0700)",
   },
   {
     value: "NS",
-    label: "MALAM / 1900 - 0300",
+    label: "MALAM (1900 - 0300)",
   },
   {
     value: "OD NS",
-    label: "OD MALAM / 1830 - 0700",
+    label: "OD MALAM (1830 - 0700)",
   },
   {
     value: "OFF",
@@ -25,11 +25,11 @@ export const SHIFT_OPTIONS = [
   },
   {
     value: "PH DS",
-    label: "PH PAGI / 0700 - 1500",
+    label: "PH PAGI (0700 - 1500)",
   },
   {
     value: "PH NS",
-    label: "PH MALAM / 1900 - 0300",
+    label: "PH MALAM (1900 - 0300)",
   },
   {
     value: "CUTI/AL",
