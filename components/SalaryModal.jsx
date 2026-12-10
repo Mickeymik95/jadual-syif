@@ -16,25 +16,20 @@ export default function SalaryModal({
 }) {
   const [basic, setBasic] = useState("");
 
-  useEffect(() => {
-    if (!open) return;
+useEffect(() => {
+  if (!open) {
+    setBasic("");
+  }
+}, [open]);
 
-    const savedBasic =
-      localStorage.getItem("jadual-syif-basic");
+if (!open) return null;
 
-    if (savedBasic !== null) {
-      setBasic(savedBasic);
-    }
-  }, [open]);
-
-  if (!open) return null;
-
-  const basicValue =
-    Number(
-      String(basic)
-        .replace(",", ".")
-        .trim()
-    ) || 0;
+const basicValue =
+  Number(
+    String(basic)
+      .replace(",", ".")
+      .trim()
+  ) || 0;
 
   const elaunSyif =
     Number(summary?.elaun) || 0;
@@ -134,13 +129,7 @@ const gajiBersih = gajiKasar - kwsp - socso - eis - sukan ;
   // ==============================
   function handleBasicChange(e) {
     const value = e.target.value;
-
     setBasic(value);
-
-    localStorage.setItem(
-      "jadual-syif-basic",
-      value
-    );
   }
 
   return (
