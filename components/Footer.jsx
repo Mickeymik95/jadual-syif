@@ -53,7 +53,7 @@ export default function Footer() {
       whitespace-nowrap
     "
   >
-    By - Nazmi Mik 📞😎
+    By - 📲 Admin 😎
   </a>
 </footer>
 
