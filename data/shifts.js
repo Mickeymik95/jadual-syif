@@ -33,7 +33,7 @@ export const SHIFT_OPTIONS = [
   },
   {
     value: "CUTI/AL",
-    label: "CUTI / AL / EL / ML",
+    label: "CUTI (AL,ML,EL..)",
   },
   {
     value: "MC",
