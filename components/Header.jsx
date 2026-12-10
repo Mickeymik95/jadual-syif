@@ -95,20 +95,20 @@ const otLebihKurang = (() => {
     {/* KUMPULAN PERTAMA */}
     <div className="flex shrink-0">
       <span className="announcement-emerald whitespace-nowrap px-4 font-black">
-        🔒 Untuk tujuan privasi, jumlah Basic akan dihilangkan setiap kali anda menutup anggaran gaji.
+        🔒 Untuk tujuan privasi, jumlah Basic akan dipadam setiap kali anggaran gaji ditutup ❌
       </span>
       <span className="announcement-emerald whitespace-nowrap px-4 font-black">
-        🔒 Untuk tujuan privasi, jumlah Basic akan dihilangkan setiap kali anda menutup anggaran gaji.
+        🔒 Untuk tujuan privasi, jumlah Basic akan dipadam setiap kali anggaran gaji ditutup ❌
       </span>
     </div>
 
     {/* KUMPULAN KEDUA */}
     <div className="flex shrink-0">
       <span className="announcement-emerald whitespace-nowrap px-4 font-black">
-        🔒 Untuk tujuan privasi, jumlah Basic akan dihilangkan setiap kali anda menutup anggaran gaji.
+        🔒 Untuk tujuan privasi, jumlah Basic akan dipadam setiap kali anggaran gaji ditutup ❌
       </span>
       <span className="announcement-emerald whitespace-nowrap px-4 font-black">
-        🔒 Untuk tujuan privasi, jumlah Basic akan dihilangkan setiap kali anda menutup anggaran gaji.
+        🔒 Untuk tujuan privasi, jumlah Basic akan dipadam setiap kali anggaran gaji ditutup ❌
       </span>
     </div>
 
