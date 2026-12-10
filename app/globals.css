@@ -52,7 +52,7 @@ body {
 }
 
 @theme {
-  --animate-announcement: announcementLoop 35s linear infinite;
+  --animate-announcement: announcementLoop 30s linear infinite;
 
   @keyframes announcementLoop {
     from {
