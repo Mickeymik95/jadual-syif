@@ -443,7 +443,7 @@ const otLebihKurang = (() => {
     </div>
 
     <div className="text-[9px] font-black uppercase text-blue-200 ml-2">
-      SYIF
+      SYIF / MASA KERJA
     </div>
 
     <div className="text-center text-[9px] font-black uppercase text-blue-200">
