@@ -439,7 +439,7 @@ const otLebihKurang = (() => {
       "
   >
     <div className="text-[9px] font-black uppercase text-blue-200 ml-1.5  ">
-      TARIKH
+      TARIKH / HARI
     </div>
 
     <div className="text-[9px] font-black uppercase text-blue-200 ml-2">
