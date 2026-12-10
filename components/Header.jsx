@@ -109,6 +109,7 @@ const otLebihKurang = (() => {
       </span>
       <span className="announcement-emerald whitespace-nowrap px-4 font-black">
         🔒 Jumlah Basic akan dipadam setiap kali anggaran gaji ditutup ❌
+      </span>
     </div>
 
   </div>
