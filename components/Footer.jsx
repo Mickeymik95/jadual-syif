@@ -37,7 +37,7 @@ export default function Footer() {
         text-slate-400
         whitespace-nowrap
       ">
-        BY NAZMI - MiK
+        BY - KJL Z3 SIBLING
       </span>
     </footer>
   );
