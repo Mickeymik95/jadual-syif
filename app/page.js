@@ -553,6 +553,9 @@ export default function Home() {
         open={salaryModalOpen}
         onClose={() => setSalaryModalOpen(false)}
         summary={summary}
+        months={monthOptions}
+        selectedMonth={selectedMonth}
+        NextMonth={monthOptions.find((month) => month.key === selectedMonth)?.label}
       />
       <Footer />
     </main>

@@ -13,6 +13,8 @@ export default function SalaryModal({
   open,
   onClose,
   summary,
+  months,
+  selectedMonth,
 }) {
   const [basic, setBasic] = useState("");
 
@@ -131,6 +133,12 @@ const gajiBersih = gajiKasar - kwsp - socso - eis - sukan ;
     const value = e.target.value;
     setBasic(value);
   }
+
+const monthIndex = months.findIndex(
+  (month) => month.key === selectedMonth
+);
+
+const nextMonth = months[monthIndex + 1];
 
   return (
     <div
@@ -472,7 +480,7 @@ const gajiBersih = gajiKasar - kwsp - socso - eis - sukan ;
                   text-white-300
                 "
               >
-                Rate {money(rateOtNormal)} × {jumlahOtNormal} J
+                Rate {money(rateOtNormal)} × {jumlahOtNormal} JAM
               </div>
             </div>
 
@@ -502,7 +510,7 @@ const gajiBersih = gajiKasar - kwsp - socso - eis - sukan ;
                     text-[10px]
                     font-black
                     uppercase
-                    text-pink-400
+                    text-yellow-400
                   "
                 >
                   KERJA PH (2.0)
@@ -555,7 +563,7 @@ const gajiBersih = gajiKasar - kwsp - socso - eis - sukan ;
                     text-[10px]
                     font-black
                     uppercase
-                    text-pink-400
+                    text-yellow-400
                   "
                 >
                   OT PH (3.0)
@@ -580,7 +588,7 @@ const gajiBersih = gajiKasar - kwsp - socso - eis - sukan ;
                   text-white-300
                 "
               >
-                Rate {money(rateOtPh)} × {jumlahOtPh} J
+                Rate {money(rateOtPh)} × {jumlahOtPh} JAM
               </div>
             </div>
 
@@ -588,8 +596,8 @@ const gajiBersih = gajiKasar - kwsp - socso - eis - sukan ;
     GAJI KASAR
 ========================== */}
 <div className="mt-1.5 rounded-lg  px-3 py-1 text-center">
-  <div className="text-[10px] font-black uppercase tracking-wider text-red-400">
-    GAJI KASAR BULAN DEPAN
+  <div className="text-[10px] font-black uppercase tracking-wider text-red-500">
+    GAJI KASAR {nextMonth?.label}
   </div>
 
   <div className="text-xl font-black leading-tight text-white">
@@ -662,7 +670,7 @@ const gajiBersih = gajiKasar - kwsp - socso - eis - sukan ;
 ========================== */}
 <div className="mt-1.5 rounded-lg  px-3 py-1 text-center">
   <div className="text-[10px] font-black uppercase tracking-wider text-green-400">
-    ANGGARAN GAJI BERSIH
+  ANGGARAN GAJI BERSIH {nextMonth?.label}
   </div>
 
   <div className="text-xl font-black leading-tight text-white">
