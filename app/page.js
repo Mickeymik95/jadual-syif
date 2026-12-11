@@ -555,7 +555,7 @@ export default function Home() {
         summary={summary}
         months={monthOptions}
         selectedMonth={selectedMonth}
-        NextMonth={monthOptions.find((month) => month.key === selectedMonth)?.label}
+        onMonthChange={handleMonthChange} 
       />
       <Footer />
     </main>
