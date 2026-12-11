@@ -88,34 +88,6 @@ const otLebihKurang = (() => {
 </div>
 
 
-
-<div className="w-full overflow-hidden">
-  <div className="flex w-max animate-announcement">
-
-    {/* KUMPULAN PERTAMA */}
-    <div className="flex shrink-0">
-      <span className="announcement-emerald whitespace-nowrap px-4 font-black">
-        🔒 Untuk tujuan privasi, jumlah Basic akan dipadam setiap kali anggaran gaji ditutup ❌
-      </span>
-      <span className="announcement-emerald whitespace-nowrap px-4 font-black">
-        🔒 Untuk tujuan privasi, jumlah Basic akan dipadam setiap kali anggaran gaji ditutup ❌
-      </span>
-    </div>
-
-    {/* KUMPULAN KEDUA */}
-    <div className="flex shrink-0">
-      <span className="announcement-emerald whitespace-nowrap px-4 font-black">
-        🔒 Untuk tujuan privasi, jumlah Basic akan dipadam setiap kali anggaran gaji ditutup ❌
-      </span>
-      <span className="announcement-emerald whitespace-nowrap px-4 font-black">
-        🔒 Untuk tujuan privasi, jumlah Basic akan dipadam setiap kali anggaran gaji ditutup ❌
-      </span>
-    </div>
-
-  </div>
-</div>
-
-
 </div>
      
 
