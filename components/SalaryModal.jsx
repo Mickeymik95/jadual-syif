@@ -646,7 +646,7 @@ const gajiBersih = gajiKasar - kwsp - socso - eis - sukan ;
   {/* ROW 4 - PCB */}
   <div className="flex justify-between items-center leading-tight">
     <span className="text-[10px] font-bold  text-white">PCB</span>
-    <span className="text-[10px] font-black text-white">RM (Maaf LHDN tiada rumus tetap 🤗)</span>
+    <span className="text-[10px] font-black text-white">(LHDN tiada rumus tetap 🙏)</span>
   </div>
 
   {/* ROW 5 - KELAB SUKAN */}
