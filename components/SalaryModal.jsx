@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import jadualKWSP from "../data/kwsp.json";
+import SaveSalaryPDF from "./SaveSalaryPDF";
 
 const ELAUN_DOBI = 60;
 
@@ -191,6 +192,11 @@ const nextMonth = months[monthIndex + 1];
             </h2>
           </div>
 
+          <SaveSalaryPDF
+    targetId="salary-pdf"
+    filename={`Penyata-Gaji-${nextMonth?.label || "Gaji"}.pdf`}
+  />
+
           <button
             type="button"
             onClick={onClose}
@@ -307,6 +313,18 @@ const nextMonth = months[monthIndex + 1];
             </div>
           </div>
 
+
+{/* =========================
+    KAWASAN PDF
+========================== */}
+<div
+  id="salary-pdf"
+  style={{
+    backgroundColor: "#0f172a",
+    color: "#ffffff",
+  }}
+  className="w-full p-3"
+>
           {/* =========================
               PECAHAN GAJI GAJI MASUK
           ========================== */}
@@ -682,6 +700,7 @@ const nextMonth = months[monthIndex + 1];
 
 
           </div>
+</div>
 
 
         </div>
