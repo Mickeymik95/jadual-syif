@@ -34,7 +34,7 @@ const otLebihKurang = (() => {
       className="
         sticky
         top-0
-        z-[100]
+        z-100
         border
         border-slate-900
         bg-slate-950
