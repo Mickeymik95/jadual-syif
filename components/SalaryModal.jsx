@@ -188,7 +188,7 @@ const nextMonth = months[monthIndex + 1];
                 text-blue-300
               "
             >
-            PENGIRAAN GAJI 🧮
+            PENGIRAAN GAJI 💶
             </h2>
           </div>
 
