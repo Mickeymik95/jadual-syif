@@ -330,34 +330,58 @@ const displayShift = currentShiftLabel?.label || "PILIH SYIF";
     <span>▾</span>
   </button>
 
- {menuOpen && !isDragging && (
-  <div className="absolute left-0 right-0 top-full z-[100] mt-1 rounded-md border border-slate-700 bg-slate-900 shadow-xl">
-    {SHIFT_OPTIONS.map((option) => (
-      <button
-        key={option.value}
-        type="button"
-        onPointerDown={(e) => e.stopPropagation()}
-        onClick={(e) => {
-          e.stopPropagation();
+{menuOpen && !isDragging && (
+  <div
+    className="
+      fixed inset-0 z-[9999]
+      flex items-end justify-center
+      bg-black/60
+    "
+    onClick={() => setMenuOpen(false)}
+  >
+    <div
+      className="
+       w-full max-w-[200px]
+-translate-y-20
+rounded-lg
+        border border-slate-600
+        bg-slate-900
+        p-1
+        shadow-2xl
+      "
+      onClick={(e) => e.stopPropagation()}
+    >
 
-          onShiftChange(day, option.value);
-          setMenuOpen(false);
-        }}
-        className={`
-          block w-full px-3 py-2 text-left
-          text-[10px] font-bold
-          ${
-            shift === option.value
-              ? "bg-blue-900 text-white"
-              : "text-slate-300 hover:bg-slate-800"
-          }
-        `}
-      >
-        {option.label}
-      </button>
-    ))}
+      <div className="flex flex-col gap-1">
+        {SHIFT_OPTIONS.map((option) => (
+          <button
+            key={option.value}
+            type="button"
+            onClick={() => {
+              onShiftChange(day, option.value);
+              setMenuOpen(false);
+            }}
+            className={`
+              flex min-h-[32px] w-full
+              items-center justify-center
+              rounded-md border
+              px-2 py-1.5
+              text-xs font-bold
+              ${
+                shift === option.value
+                  ? "border-blue-400 bg-blue-900 text-white"
+                  : "border-slate-700 bg-slate-800 text-slate-200 hover:bg-slate-700"
+              }
+            `}
+          >
+            {option.label}
+          </button>
+        ))}
+      </div>
+    </div>
   </div>
 )}
+
 </div>
 
 

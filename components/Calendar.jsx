@@ -38,7 +38,7 @@ export default function Calendar({
       dragRef.current = true;
       setIsDragging(true);
       setDragDays([day]);
-    }, 500);
+    }, 1000);
   }
 
   // TAMBAH HARI SEMASA DRAG
