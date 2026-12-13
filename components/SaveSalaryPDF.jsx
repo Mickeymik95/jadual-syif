@@ -6,7 +6,7 @@ import { jsPDF } from "jspdf";
 
 export default function SaveSalaryPDF({
   targetId,
-  filename = "Penyata-Gaji.pdf",
+  filename = "Anggaran-Gaji.pdf",
 }) {
   async function handleSavePDF() {
     const element = document.getElementById(targetId);
