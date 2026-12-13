@@ -1,5 +1,7 @@
 "use client";
 
+import {usestate} from "react";
+
 export default function Header({
   summary,
   onOpenSalary,
@@ -285,7 +287,8 @@ const otLebihKurang = (() => {
       <option
         key={month.key}
         value={month.key}
-        className="bg-slate-900 text-white-300"
+        className="bg-slate-900 text-white-300 border border-slate-600/60
+rounded-lg"
       >
        {month.label} 🗓️
       </option>

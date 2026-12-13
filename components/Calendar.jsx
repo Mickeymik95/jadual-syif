@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useEffect, useRef, useState } from "react";
@@ -22,26 +23,55 @@ export default function Calendar({
   const shiftRef = useRef("");
   const suppressClickRef = useRef(false);
 
-  // MULA TEKAN LAMA
-  function handlePointerDown(day, shift, event) {
-    if (event.pointerType === "mouse" && event.button !== 0) return;
-    if (!shift) return;
+  const touchStartRef = useRef(null);
 
+  // RESET TIMER
+  function clearDragTimer() {
     clearTimeout(timerRef.current);
+    timerRef.current = null;
+  }
 
-    suppressClickRef.current = false;
+  // AKTIFKAN DRAG SELEPAS 2 SAAT
+  function startDragTimer(day, shift) {
+    clearDragTimer();
+
     shiftRef.current = shift;
     selectedDaysRef.current = [day];
     dragRef.current = false;
+    suppressClickRef.current = false;
 
     timerRef.current = setTimeout(() => {
       dragRef.current = true;
+      suppressClickRef.current = true;
+
       setIsDragging(true);
       setDragDays([day]);
     }, 1000);
   }
 
-  // TAMBAH HARI SEMASA DRAG
+  // MOUSE POINTER
+  function handlePointerDown(day, shift, event) {
+    if (event.pointerType === "touch") return;
+    if (event.button !== 0 || !shift) return;
+
+    startDragTimer(day, shift);
+  }
+
+  // TOUCH START
+  function handleTouchStart(day, shift, event) {
+    if (!shift) return;
+
+    const touch = event.touches[0];
+
+    touchStartRef.current = {
+      x: touch.clientX,
+      y: touch.clientY,
+    };
+
+    startDragTimer(day, shift);
+  }
+
+  // TAMBAH TARIKH KETIKA DRAG
   function addDragDay(day) {
     if (!dragRef.current) return;
 
@@ -51,46 +81,51 @@ export default function Calendar({
     }
   }
 
-  // SELESAI DRAG
-  function finishDrag() {
-    clearTimeout(timerRef.current);
+  // CARI TARIKH DI BAWAH JARI
+  function selectDayAtPoint(x, y) {
+    const element = document.elementFromPoint(x, y);
+    const target = element?.closest("[data-shift-day]");
 
-    if (dragRef.current) {
-      const selected = [...selectedDaysRef.current];
-      const selectedShift = shiftRef.current;
-
-      suppressClickRef.current = true;
-
-      selected.forEach((day) => {
-        onShiftChange(day, selectedShift);
-      });
+    if (target) {
+      addDragDay(Number(target.dataset.shiftDay));
     }
-
-    dragRef.current = false;
-    selectedDaysRef.current = [];
-
-    setIsDragging(false);
-    setDragDays([]);
   }
 
+  // SELESAI DRAG
+ 
+function finishDrag() {
+  clearDragTimer();
+
+  if (dragRef.current) {
+    const selected = [...selectedDaysRef.current];
+    const selectedShift = shiftRef.current;
+
+    selected.forEach((day) => {
+      onShiftChange(day, selectedShift);
+    });
+
+    suppressClickRef.current = true;
+  }
+
+  dragRef.current = false;
+  selectedDaysRef.current = [];
+
+  setIsDragging(false);
+  setDragDays([]);
+}
+
+
   useEffect(() => {
+
+    // MOUSE MOVE
     function handlePointerMove(event) {
       if (!dragRef.current) return;
 
-      const element = document.elementFromPoint(
-        event.clientX,
-        event.clientY
-      );
-
-      const target = element?.closest("[data-shift-day]");
-
-      if (target) {
-        addDragDay(Number(target.dataset.shiftDay));
-      }
+      selectDayAtPoint(event.clientX, event.clientY);
     }
 
     function handlePointerUp() {
-      clearTimeout(timerRef.current);
+      clearDragTimer();
 
       if (dragRef.current) {
         finishDrag();
@@ -99,26 +134,120 @@ export default function Calendar({
       }
     }
 
-    function handlePointerCancel() {
-      clearTimeout(timerRef.current);
+    // TOUCH MOVE
+    function handleTouchMove(event) {
+      const touch = event.touches[0];
+
+      if (!touch) return;
+
+      // JIKA DRAG SUDAH AKTIF
+      if (dragRef.current) {
+        event.preventDefault();
+
+        selectDayAtPoint(
+          touch.clientX,
+          touch.clientY
+        );
+
+        return;
+      }
+
+      // JIKA JARI BERGERAK SEBELUM 2 SAAT,
+      // BATALKAN DRAG DAN BENARKAN SCROLL
+      if (touchStartRef.current) {
+        const moveX = Math.abs(
+          touch.clientX - touchStartRef.current.x
+        );
+
+        const moveY = Math.abs(
+          touch.clientY - touchStartRef.current.y
+        );
+
+        if (moveX > 10 || moveY > 10) {
+          clearDragTimer();
+          selectedDaysRef.current = [];
+          touchStartRef.current = null;
+        }
+      }
+    }
+
+    // TOUCH END
+    function handleTouchEnd() {
+      clearDragTimer();
+
+      if (dragRef.current) {
+        finishDrag();
+      } else {
+        selectedDaysRef.current = [];
+      }
+
+      touchStartRef.current = null;
+    }
+
+    function handleTouchCancel() {
+      clearDragTimer();
 
       dragRef.current = false;
       selectedDaysRef.current = [];
+      touchStartRef.current = null;
 
       setDragDays([]);
       setIsDragging(false);
     }
 
-    document.addEventListener("pointermove", handlePointerMove);
-    document.addEventListener("pointerup", handlePointerUp);
-    document.addEventListener("pointercancel", handlePointerCancel);
+    document.addEventListener(
+      "pointermove",
+      handlePointerMove
+    );
+
+    document.addEventListener(
+      "pointerup",
+      handlePointerUp
+    );
+
+    document.addEventListener(
+      "touchmove",
+      handleTouchMove,
+      { passive: false }
+    );
+
+    document.addEventListener(
+      "touchend",
+      handleTouchEnd
+    );
+
+    document.addEventListener(
+      "touchcancel",
+      handleTouchCancel
+    );
 
     return () => {
-      clearTimeout(timerRef.current);
+      clearDragTimer();
 
-      document.removeEventListener("pointermove", handlePointerMove);
-      document.removeEventListener("pointerup", handlePointerUp);
-      document.removeEventListener("pointercancel", handlePointerCancel);
+      document.removeEventListener(
+        "pointermove",
+        handlePointerMove
+      );
+
+      document.removeEventListener(
+        "pointerup",
+        handlePointerUp
+      );
+
+      document.removeEventListener(
+        "touchmove",
+        handleTouchMove
+      );
+
+      document.removeEventListener(
+        "touchend",
+        handleTouchEnd
+      );
+
+      document.removeEventListener(
+        "touchcancel",
+        handleTouchCancel
+      );
     };
   }, [onShiftChange]);
 
@@ -127,6 +256,7 @@ export default function Calendar({
   return (
     <section className="mx-auto max-w-md px-1 py-1">
       <div className="overflow-visible rounded-lg border border-blue-900/40 bg-slate-900">
+
         {days.map((item) => {
           const isToday =
             today.getFullYear() === selectedMonthDetails.year &&
@@ -144,12 +274,14 @@ export default function Calendar({
               onShiftChange={onShiftChange}
               onOpenOt={onOpenOt}
               onShiftPointerDown={handlePointerDown}
+              onShiftTouchStart={handleTouchStart}
               isDragSelected={dragDays.includes(item.day)}
               isDragging={isDragging}
               suppressClickRef={suppressClickRef}
             />
           );
         })}
+
       </div>
     </section>
   );

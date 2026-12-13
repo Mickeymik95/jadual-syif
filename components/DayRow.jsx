@@ -15,6 +15,7 @@ export default function DayRow({
   onShiftChange,
   onOpenOt,
   onShiftPointerDown,
+  onShiftTouchStart,
   isDragSelected,
   isDragging,
   suppressClickRef,
@@ -302,9 +303,14 @@ const displayShift = currentShiftLabel?.label || "PILIH SYIF";
 >
   <button
     type="button"
-    onPointerDown={(e) => {
-      onShiftPointerDown(day, shift, e);
-    }}
+    style={{ touchAction: "pan-y" }}
+   onPointerDown={(e) => {
+  onShiftPointerDown(day, shift, e);
+}}
+
+onTouchStart={(e) => {
+  onShiftTouchStart(day, shift, e);
+}}
     onClick={() => {
   if (suppressClickRef.current) {
     suppressClickRef.current = false;
@@ -318,7 +324,7 @@ const displayShift = currentShiftLabel?.label || "PILIH SYIF";
       ${shiftHeightClass}
       rounded-md border px-2
       text-[9px] font-bold
-      touch-none select-none
+      select-none
       ${
         isDragSelected
           ? "border-cyan-400 bg-cyan-950 text-cyan-300"
@@ -342,7 +348,7 @@ const displayShift = currentShiftLabel?.label || "PILIH SYIF";
     <div
       className="
        w-full max-w-[200px]
--translate-y-20
+       mb-20
 rounded-lg
         border border-slate-600
         bg-slate-900
@@ -362,7 +368,7 @@ rounded-lg
               setMenuOpen(false);
             }}
             className={`
-              flex min-h-[32px] w-full
+              flex min-h-[30px] w-full
               items-center justify-center
               rounded-md border
               px-2 py-1.5
