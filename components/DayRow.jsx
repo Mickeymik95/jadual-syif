@@ -4,17 +4,44 @@ import {
   getShiftData,
   SHIFT_OPTIONS,
 } from "../data/shifts";
+import { useEffect, useState } from "react";
 
 export default function DayRow({
-  day,
+    day,
   weekday,
   shift,
   extra,
   isToday,
   onShiftChange,
   onOpenOt,
+  onShiftPointerDown,
+  isDragSelected,
+  isDragging,
+  suppressClickRef,
 }) {
   const data = getShiftData(shift);
+
+  const [menuOpen, setMenuOpen] = useState(false);
+
+  useEffect(() => {
+  if (!menuOpen) return;
+
+  function closeMenu() {
+    setMenuOpen(false);
+  }
+
+  document.addEventListener("click", closeMenu);
+
+  return () => {
+    document.removeEventListener("click", closeMenu);
+  };
+}, [menuOpen]);
+
+const currentShiftLabel = SHIFT_OPTIONS.find(
+  (option) => option.value === shift
+);
+
+const displayShift = currentShiftLabel?.label || "PILIH SYIF";
 
   // =========================================
   // OT SAMBUNG
@@ -120,17 +147,20 @@ export default function DayRow({
 
   return (
     <div
-      className="
-        grid
-        grid-cols-[90px_1fr_35px_35px_35px]
-        items-center
-        gap-0.5
-        h-[38px]
-        border-b
-        border-slate-800
-        px-1
-        py-0
-      "
+     data-shift-day={day}
+     className={`
+  relative
+  grid
+  grid-cols-[90px_1fr_35px_35px_35px]
+  items-center
+  gap-0.5
+  h-[38px]
+  border-b
+  border-slate-800
+  px-1
+  py-0
+  ${menuOpen ? "z-50" : "z-0"}
+`}
     >
 
       {/* =====================================
@@ -263,69 +293,74 @@ export default function DayRow({
             SYIF
             ================================= */}
 
-        <select
-          value={shift}
-          onChange={(e) =>
-            onShiftChange(
-              day,
-              e.target.value
-            )
+       
+
+<div
+  data-shift-day={day}
+  className="absolute left-0 right-0 z-20"
+  style={{ top: hasExtra ? "14px" : "0" }}
+>
+  <button
+    type="button"
+    onPointerDown={(e) => {
+      onShiftPointerDown(day, shift, e);
+    }}
+    onClick={() => {
+  if (suppressClickRef.current) {
+    suppressClickRef.current = false;
+    return;
+  }
+
+  setMenuOpen(!menuOpen);
+}}
+    className={`
+      flex w-full items-center justify-between
+      ${shiftHeightClass}
+      rounded-md border px-2
+      text-[9px] font-bold
+      touch-none select-none
+      ${
+        isDragSelected
+          ? "border-cyan-400 bg-cyan-950 text-cyan-300"
+          : "border-slate-800 bg-slate-950 text-slate-200"
+      }
+    `}
+  >
+    <span className="truncate">{displayShift}</span>
+    <span>▾</span>
+  </button>
+
+ {menuOpen && !isDragging && (
+  <div className="absolute left-0 right-0 top-full z-[100] mt-1 rounded-md border border-slate-700 bg-slate-900 shadow-xl">
+    {SHIFT_OPTIONS.map((option) => (
+      <button
+        key={option.value}
+        type="button"
+        onPointerDown={(e) => e.stopPropagation()}
+        onClick={(e) => {
+          e.stopPropagation();
+
+          onShiftChange(day, option.value);
+          setMenuOpen(false);
+        }}
+        className={`
+          block w-full px-3 py-2 text-left
+          text-[10px] font-bold
+          ${
+            shift === option.value
+              ? "bg-blue-900 text-white"
+              : "text-slate-300 hover:bg-slate-800"
           }
-          className={`
-            absolute
-            left-0
-            right-0
-            ${hasExtra ? "top-[14px]" : "top-0"}
-            ${shiftHeightClass}
-            w-auto
-            min-w-0
-            rounded-md
-            border
-            border-slate-800
-            bg-slate-950
-            px-1
-            text-[9px]
-            font-bold
-            text-slate-200
-            outline-none
-            focus:border-blue-500
-          `}
-        >
+        `}
+      >
+        {option.label}
+      </button>
+    ))}
+  </div>
+)}
+</div>
 
-          <option value="">
-            PILIH SYIF
-          </option>
 
-          {SHIFT_OPTIONS.map(
-            (option, index) => {
-
-              const optionValue =
-                typeof option === "object"
-                  ? option.value
-                  : option;
-
-              const optionLabel =
-                typeof option === "object"
-                  ? option.label
-                  : option;
-
-              return (
-                <option
-                  key={
-                    optionValue ??
-                    `shift-${index}`
-                  }
-                  value={
-                    optionValue ?? ""
-                  }
-                >
-                  {optionLabel}
-                </option>
-              );
-            }
-          )}
-
-        </select>
 
       </div>
 
