@@ -285,10 +285,7 @@ onTouchStart={(e) => {
   <div className="flex w-full min-w-0 flex-col items-stretch justify-center gap-y-1 leading-none">
   {hasExtra && (
     <span
-      onClick={(e) => {
-        e.stopPropagation();
-        onOpenOt(day);
-      }}
+      
       className="
         truncate
         text-left
