@@ -297,7 +297,7 @@ onTouchStart={(e) => {
       "
     >
       {extra.type || "OT SAMBUNG"}
-      {extra.hours ? ` • ${extra.hours}jam` : ""}
+      {extra.hours ? ` • ${extra.hours} J` : ""}
     </span>
   )}
 
@@ -395,7 +395,7 @@ rounded-lg
               }
             `}
           >
-            {Number(totalOt.toFixed(1))}J
+            {Number(totalOt.toFixed(1))} J
           </span>
 
         ) : (
@@ -437,7 +437,7 @@ rounded-lg
               text-blue-200
             "
           >
-            RM{data.elaun}
+            RM {data.elaun}
           </span>
 
         ) : (
