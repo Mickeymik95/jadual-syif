@@ -194,7 +194,7 @@ const nextMonth = months[monthIndex + 1];
 
           <SaveSalaryPDF
     targetId="salary-pdf"
-    filename={`Penyata-Gaji-${nextMonth?.label || "Gaji"}.pdf`}
+    filename={`Anggaran-Gaji-${nextMonth?.label || "Gaji"}.pdf`}
   />
 
           <button
