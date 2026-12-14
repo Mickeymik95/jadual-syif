@@ -239,56 +239,6 @@ const displayShift = currentShiftLabel?.label || "PILIH SYIF";
             OT SAMBUNG
             ================================= */}
 
-        {hasExtra && (
-          <div
-            className="
-              absolute
-              left-0
-              right-0
-              top-0
-              h-[14px]
-              overflow-hidden
-              pl-2
-            "
-          >
-
-            <button
-              type="button"
-              onClick={() => onOpenOt(day)}
-              className="
-                block
-                max-w-full
-                truncate
-                text-left
-                text-[8px]
-                font-black
-                uppercase
-                leading-[14px]
-                text-red-500
-                hover:text-red-300
-              "
-              title="Edit OT Sambung"
-            >
-
-              {String(
-                extra.type || "OT SAMBUNG"
-              )}
-
-              {String(
-                extra.hours ?? ""
-              ).trim() !== "" && (
-                <>
-                  {" • "}
-                  {String(extra.hours).trim()}
-                  J
-                </>
-              )}
-
-            </button>
-
-          </div>
-        )}
-
 
         {/* =================================
             SYIF
@@ -299,7 +249,7 @@ const displayShift = currentShiftLabel?.label || "PILIH SYIF";
 <div
   data-shift-day={day}
   className="absolute left-0 right-0 z-20"
-  style={{ top: hasExtra ? "14px" : "0" }}
+  style={{ top: 0 }}
 >
   <button
     type="button"
@@ -321,7 +271,7 @@ onTouchStart={(e) => {
 }}
     className={`
       flex w-full items-center justify-between
-      ${shiftHeightClass}
+      ${hasExtra ? "min-h-[38px]" : shiftHeightClass}
       rounded-md border px-2
       text-[9px] font-bold
       select-none
@@ -332,8 +282,34 @@ onTouchStart={(e) => {
       }
     `}
   >
+  <div className="flex w-full min-w-0 flex-col items-stretch justify-center gap-y-1 leading-none">
+  {hasExtra && (
+    <span
+      onClick={(e) => {
+        e.stopPropagation();
+        onOpenOt(day);
+      }}
+      className="
+        truncate
+        text-left
+        text-[8px]
+        font-black
+        uppercase
+        leading-[12px]
+        text-red-500
+      "
+    >
+      {extra.type || "OT SAMBUNG"}
+      {extra.hours ? ` • ${extra.hours}jam` : ""}
+    </span>
+  )}
+
+  <div className="flex w-full items-center justify-between">
     <span className="truncate">{displayShift}</span>
     <span>▾</span>
+  </div>
+
+</div>
   </button>
 
 {menuOpen && !isDragging && (
@@ -508,8 +484,8 @@ rounded-lg
             justify-center
             rounded-md
             border
-            border-blue-800
-            bg-blue-950
+            border-cyan-900
+            bg-cyan-900
             text-[12px]
             font-black
             text-slate-300
