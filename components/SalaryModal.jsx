@@ -498,7 +498,7 @@ const nextMonth = months[monthIndex + 1];
                   text-white-300
                 "
               >
-                Rate {money(rateOtNormal)} × {jumlahOtNormal} JAM
+                Rate {money(rateOtNormal)} × {Math.min(jumlahOtNormal, 104)} JAM
               </div>
             </div>
 
