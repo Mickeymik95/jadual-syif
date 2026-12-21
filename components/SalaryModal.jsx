@@ -78,7 +78,7 @@ const basicValue =
   // ==============================
   // JUMLAH OT NORMAL
   // ==============================
-  const otPh =
+  const otNormal =
   rateOtNormal * Math.min(jumlahOtNormal, 104);
 
   // ==============================
