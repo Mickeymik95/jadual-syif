@@ -78,8 +78,8 @@ const basicValue =
   // ==============================
   // JUMLAH OT NORMAL
   // ==============================
-  const otNormal =
-    rateOtNormal * jumlahOtNormal;
+  const otPh =
+  rateOtNormal * Math.min(jumlahOtNormal, 104);
 
   // ==============================
   // JUMLAH KERJA PH
