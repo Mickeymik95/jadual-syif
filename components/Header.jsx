@@ -112,11 +112,13 @@ const otLebihKurang = (() => {
 
   </div>
 {/* OT LEBIH BULAN SEBELUMNYA */}
+{prevMonthOTLebih > 0 && (
 <div className="text-center leading-none">
-  <div className="text-[10px] font-black uppercase text-red-500 animate-pulse">
-    📢 OT CARRY FORWARD BULAN {prevMonth?.label || ""} - {prevMonthOTLebih || "0"} JAM 🕒
+  <div className="text-[10px] font-black uppercase text-red-600 animate-pulse">
+    📢 OT CARRY FORWARD BULAN {prevMonth?.label || ""} [{prevMonthOTLebih} JAM] 🕒
   </div>
 </div>
+)}
 </div>
 
 
