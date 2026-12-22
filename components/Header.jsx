@@ -1,6 +1,6 @@
 "use client";
 
-import {usestate} from "react";
+import { kiraOTNormal } from "../data/kiraanOT";
 
 export default function Header({
   summary,
@@ -8,7 +8,29 @@ export default function Header({
   months,
   selectedMonth,
   onMonthChange,
+    monthData,
 }) {
+
+const monthIndex = months.findIndex(
+  (month) => month.key === selectedMonth
+);
+
+const prevMonth = months[monthIndex - 1];
+
+const prevMonthData = prevMonth
+  ? monthData?.[prevMonth.key]
+  : null;
+
+const prevMonthOT = kiraOTNormal(
+  prevMonthData?.shifts || {},
+  prevMonthData?.otSambung || {}
+);
+
+const prevMonthOTLebih = Math.max(
+  0,
+  prevMonthOT - 104
+);
+  
   const jumlahOt =
     Number(summary.otNormal || 0) +
     Number(summary.otPh || 0);
@@ -18,17 +40,22 @@ const otLebihKurang = (() => {
 
   if (ot === 0) return null;
 
-  if (ot > 104) {
+  if (ot < 104) {
     return {
-      text: `⚠️ OT LEBIH 104 JAM`,
+      text: `📢 BAKI OT ${104 - ot} JAM`,
+      color: "text-emerald-400"
+    };
+  } else if (ot > 104) {
+    return {
+      text: `⚠️ OT LEBIH ${ot - 104} JAM`,
       color: "text-red-400"
     };
+  } else {
+    return {
+      text: `HAD OT 104 JAM DICAPAI`,
+      color: "text-amber-400"
+    };
   }
-
-  return {
-    text: `BAKI OT : ${104 - ot} JAM`,
-    color: "text-emerald-400"
-  };
 })();
 
   return (
@@ -84,6 +111,12 @@ const otLebihKurang = (() => {
     </div>
 
   </div>
+{/* OT LEBIH BULAN SEBELUMNYA */}
+<div className="text-center leading-none">
+  <div className="text-[10px] font-black uppercase text-red-500 animate-pulse">
+    📢 OT CARRY FORWARD BULAN {prevMonth?.label || ""} - {prevMonthOTLebih || "0"} JAM 🕒
+  </div>
+</div>
 </div>
 
 

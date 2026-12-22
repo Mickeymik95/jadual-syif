@@ -521,6 +521,7 @@ export default function Home() {
         months={monthOptions}
         selectedMonth={selectedMonth}
         onMonthChange={handleMonthChange}
+          monthData={monthData}
       />
 
       <Calendar
