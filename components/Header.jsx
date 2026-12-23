@@ -111,21 +111,13 @@ const otLebihKurang = (() => {
     </div>
 
   </div>
-{/* OT LEBIH BULAN SEBELUMNYA */}
-{prevMonthOTLebih > 0 && (
-<div className="text-center leading-none">
-  <div className="text-[10px] font-black uppercase text-red-600 animate-pulse">
-    📢 OT CARRY FORWARD BULAN {prevMonth?.label || ""} [{prevMonthOTLebih} JAM] 🕒
-  </div>
-</div>
-)}
+
 </div>
 
 
 </div>
 </div>
-     
-
+    
       {/* =====================================
           DATA
           ===================================== */}
@@ -292,6 +284,15 @@ const otLebihKurang = (() => {
       </div>
     </div>
   </div>
+
+{/* OT LEBIH BULAN SEBELUMNYA */}
+{prevMonthOTLebih > 0 && (
+<div className="text-center leading-none mt-0.5">
+  <div className="text-[10px] font-black uppercase text-red-500 animate-pulse">
+    📢 CARRY FORWARD OT {prevMonth?.label || ""} ➡️ {prevMonthOTLebih} JAM 🕒
+  </div>
+</div>
+)}
 
   {/* =====================================
       BUTANG PILIH BULAN DAN KIRA GAJI
