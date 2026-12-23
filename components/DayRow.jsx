@@ -297,7 +297,7 @@ onTouchStart={(e) => {
       "
     >
       {extra.type || "OT SAMBUNG"}
-      {extra.hours ? ` • ${extra.hours} J` : ""}
+      {extra.hours ? ` • ${extra.hours} Jam` : ""}
     </span>
   )}
 
@@ -329,6 +329,7 @@ rounded-lg
         shadow-2xl
       "
       onClick={(e) => e.stopPropagation()}
+
     >
 
       <div className="flex flex-col gap-1">
