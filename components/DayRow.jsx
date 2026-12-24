@@ -188,22 +188,13 @@ const dateBoxStyle = data.bgColor;
         className="
           relative
           min-w-0
-          h-[38px]
-          mb-2.5
+          h-9
+          mb-3.5
         "
       >
-
-        {/* =================================
-            OT SAMBUNG
-            ================================= */}
-
-
         {/* =================================
             SYIF
             ================================= */}
-
-       
-
 <div
   data-shift-day={day}
   className="absolute left-0 right-0 z-20"
