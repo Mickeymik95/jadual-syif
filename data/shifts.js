@@ -56,15 +56,14 @@ export function getShiftData(shift) {
       type: "PH",
       ot: 3.5,
       elaun: 20,
-      color: "text-purple-500",
-      bgColor: "bg-purple-500 border-purple-500 text-white",
+      color: "text-purple-700",
+      bgColor: "bg-purple-700 border-purple-700 text-white",
     },
 
     "CUTI/AL": {
       type: "OFF",
       ot: 0,
       elaun: 0,
-      color: "text-blue-400",
       bgColor: "bg-blue-500 border-blue-500 text-white",
     },
 
@@ -72,7 +71,6 @@ export function getShiftData(shift) {
       type: "OFF",
       ot: 0,
       elaun: 0,
-      color: "text-red-400",
       bgColor: "bg-red-600 border-red-600 text-white",
     },
 

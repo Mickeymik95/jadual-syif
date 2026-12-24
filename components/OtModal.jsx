@@ -44,7 +44,7 @@ return (
 
     <div className="mb-4">
       <label className="mb-1 block text-[10px] font-bold uppercase text-slate-400">
-        Jenis OT / Perkara
+        Jenis OT / Catatan
       </label>
 
       <input
@@ -52,7 +52,7 @@ return (
         name="ot-type-manual"
         value={otType}
         onChange={(e) => onTypeChange(e.target.value)}
-        placeholder="Cth : OT Crowded / Malam Tahun Baru"
+        placeholder="Cth : OT Crowded / Tolak OT lewat datang"
         autoComplete="off"
         autoCorrect="off"
         autoCapitalize="off"
