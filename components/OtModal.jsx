@@ -96,15 +96,6 @@ export default function OtModal({
   🗑️ PADAM OT
 </button>
 
-        {/* TUTUP */}
-        <button
-          type="button"
-          onClick={onClose}
-          className="h-10 w-full rounded-lg border border-slate-700 bg-slate-800 text-xs font-bold text-slate-300 transition hover:bg-slate-700"
-        >
-          SELESAI 📁
-        </button>
-
       </div>
     </div>
   );
