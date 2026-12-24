@@ -284,7 +284,7 @@ const otLebihKurang = (() => {
       disabled:opacity-30
     "
   >
-   ⏮️
+   ⬅️
   </button>
 
   {/* DROPDOWN BULAN */}
@@ -336,7 +336,7 @@ const otLebihKurang = (() => {
       disabled:opacity-30
     "
   >
-    ⏭️
+    ➡️
   </button>
 
   
