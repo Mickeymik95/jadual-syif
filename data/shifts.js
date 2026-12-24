@@ -48,7 +48,6 @@ export function getShiftData(shift) {
       type: "PH",
       ot: 3.5,
       elaun: 15,
-      color: "text-purple-400",
       bgColor: "bg-purple-400 border-purple-400 text-white",
     },
 
@@ -56,7 +55,6 @@ export function getShiftData(shift) {
       type: "PH",
       ot: 3.5,
       elaun: 20,
-      color: "text-purple-500",
       bgColor: "bg-purple-500 border-purple-500 text-white",
     },
 
