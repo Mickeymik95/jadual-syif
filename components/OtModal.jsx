@@ -86,12 +86,15 @@ return (
     {/* SIMPAN OT */}
 
     <button
-      type="button"
-      onClick={onSave}
-      className="mt-4 h-10 w-full rounded-lg border border-emerald-700 bg-emerald-950 text-xs font-black text-emerald-400 transition hover:bg-emerald-800 hover:text-white"
-    >
-      💾 SIMPAN OT
-    </button>
+  type="button"
+  onClick={() => {
+    onSave();
+    onClose();
+  }}
+  className="mt-4 h-10 w-full rounded-lg border border-emerald-700 bg-emerald-950 text-xs font-black text-emerald-400 transition hover:bg-emerald-800 hover:text-white"
+>
+  💾 SIMPAN OT
+</button>
 
     {/* CLEAR INPUT */}
 
