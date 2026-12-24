@@ -88,49 +88,7 @@ const displayShift = currentShiftLabel?.label || "PILIH SYIF";
   // WARNA TARIKH + HARI
   // =========================================
 
-  function getDateBoxStyle() {
-
-    if (shift === "DS") {
-      return "bg-yellow-600 border-yellow-600 text-slate-950";
-    }
-
-    if (shift === "OD DS") {
-      return "bg-yellow-300 border-yellow-300 text-slate-950";
-    }
-
-     if (shift === "NS") {
-      return "bg-neutral-700 border-neutral-700 text-white";
-    }
-
-    if (shift === "OD NS") {
-      return "bg-neutral-900 border-neutral-900 text-white";
-    }
-
-    if (shift === "PH DS") {
-      return "bg-purple-500 border-purple-500 text-white";
-    }
-
-    if (shift === "PH NS") {
-      return "bg-purple-900 border-purple-900 text-white";
-    }
-
-    if (shift === "CUTI/AL") {
-      return "bg-blue-500 border-blue-500 text-white";
-    }
-
-    if (shift === "MC") {
-      return "bg-red-600 border-red-600 text-white";
-    }
-
-    if (
-      shift === "OFF" ||
-      shift === "REST"
-    ) {
-      return "bg-slate-300 border-slate-300 text-black";
-    }
-    return "bg-slate-950 border-slate-950 text-white";
-
-  }
+const dateBoxStyle = data.bgColor;
 
 
   // =========================================
@@ -180,7 +138,7 @@ const displayShift = currentShiftLabel?.label || "PILIH SYIF";
           border-l-2
           px-1
           mb-2.5
-          ${getDateBoxStyle()}
+          ${dateBoxStyle}
           ${
             isToday
               ? "animate-pulse ring-2 ring-whitenpm-400 ring-offset-1 ring-offset-slate-600"
@@ -302,7 +260,9 @@ onTouchStart={(e) => {
   )}
 
   <div className="flex w-full items-center justify-between">
-    <span className="truncate">{displayShift}</span>
+    <span className={`truncate ${data.color}`}>
+  {displayShift}
+</span>
     <span>▾</span>
   </div>
 
@@ -369,50 +329,41 @@ rounded-lg
       </div>
 
 
-      {/* =====================================
-          JUMLAH OT
-          ===================================== */}
 
-      <div
-        className="
-          flex
-          h-[38px]
-          items-center
-          justify-center
-          text-center
-        "
-      >
+{/* =====================================
+    JUMLAH OT
+    ===================================== */}
 
-        {totalOt !== 0 ? (
+<div
+  className="
+    flex
+    h-[38px]
+    items-center
+    justify-center
+    text-center
+  "
+>
+  {totalOt !== 0 ? (
+    <span
+      className={`
+        text-[10px]
+        font-black
+        ${
+          totalOt < 0
+            ? "text-red-400"
+            : data.color
+        }
+      `}
+    >
+      {Number(totalOt.toFixed(1))} J
+    </span>
+  ) : (
+    <span className="text-[10px] text-slate-700">
+      —
+    </span>
+  )}
+</div>
 
-          <span
-            className={`
-              text-[10px]
-              font-black
-              ${
-                totalOt < 0
-                  ? "text-red-400"
-                  : "text-blue-200"
-              }
-            `}
-          >
-            {Number(totalOt.toFixed(1))} J
-          </span>
-
-        ) : (
-
-          <span
-            className="
-              text-[10px]
-              text-slate-700
-            "
-          >
-            —
-          </span>
-
-        )}
-
-      </div>
 
 
       {/* =====================================
@@ -435,7 +386,7 @@ rounded-lg
             className="
               text-[10px]
               font-black
-              text-blue-200
+              text-slate-200
             "
           >
             RM {data.elaun}
