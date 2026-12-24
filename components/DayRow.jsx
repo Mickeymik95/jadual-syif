@@ -413,7 +413,7 @@ rounded-lg
           onClick={() => onOpenOt(day)}
           className="
             flex
-            mb-2.5
+            mb-3
             h-[38px]
             w-full
             items-center
