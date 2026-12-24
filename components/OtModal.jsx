@@ -44,7 +44,7 @@ return (
 
     <div className="mb-4">
       <label className="mb-1 block text-[10px] font-bold uppercase text-slate-400">
-        Jenis OT / Catatan
+        Jenis OT / Apa² Jenis Catatan
       </label>
 
       <input
