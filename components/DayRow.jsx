@@ -323,9 +323,6 @@ rounded-lg
 )}
 
 </div>
-
-
-
       </div>
 
 
@@ -334,15 +331,14 @@ rounded-lg
     JUMLAH OT
     ===================================== */}
 
-<div
-  className="
-    flex
-    h-[38px]
-    items-center
-    justify-center
-    text-center
-  "
->
+<div className="
+  flex
+  h-[38px]
+  items-center
+  justify-center
+  text-center
+  mb-2.5
+">
   {totalOt !== 0 ? (
     <span
       className={`
@@ -373,25 +369,25 @@ rounded-lg
       <div
         className="
           flex
-          h-[38px]
+          h-9.5
           items-center
           justify-center
           text-center
+          mb-2.5
         "
       >
 
         {data.elaun > 0 ? (
 
           <span
-            className="
-              text-[10px]
-              font-black
-              text-slate-200
-            "
-          >
-            RM {data.elaun}
-          </span>
-
+  className={`
+    text-[10px]
+    font-black
+    ${data.color}
+  `}
+>
+  RM {data.elaun}
+</span>
         ) : (
 
           <span
