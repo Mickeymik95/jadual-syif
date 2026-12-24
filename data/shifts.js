@@ -80,7 +80,6 @@ export function getShiftData(shift) {
       type: "OFF",
       ot: 0,
       elaun: 0,
-      color: "text-slate-400",
       bgColor: "bg-slate-300 border-slate-300 text-black",
     },
 
@@ -88,7 +87,6 @@ export function getShiftData(shift) {
       type: "OFF",
       ot: 0,
       elaun: 0,
-      color: "text-slate-500",
       bgColor: "bg-slate-300 border-slate-300 text-black",
     },
   };
