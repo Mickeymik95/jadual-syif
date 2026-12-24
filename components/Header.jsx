@@ -304,7 +304,7 @@ const otLebihKurang = (() => {
       font-black
       uppercase
       tracking-wide
-      text-white
+      text-cyan-300
     "
   >
     {months.map((month) => (
@@ -354,7 +354,7 @@ const otLebihKurang = (() => {
     font-black
     uppercase
     tracking-wide
-    text-amber-300
+    text-amber-200
     transition
     border border-slate-600
        bg-slate-800
