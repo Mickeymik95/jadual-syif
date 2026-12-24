@@ -429,8 +429,8 @@ rounded-lg
             justify-center
             rounded-md
             border
-            border-cyan-700
-            bg-cyan-900
+           border border-slate-600
+       bg-slate-800
             text-[12px]
             font-black
             text-slate-300

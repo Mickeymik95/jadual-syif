@@ -263,70 +263,111 @@ const otLebihKurang = (() => {
 </div>
 )}
 
-  {/* =====================================
-      BUTANG PILIH BULAN DAN KIRA GAJI
-      ===================================== */}
+ 
+{/* PILIH BULAN + PREV/NEXT + KIRA GAJI */}
 <div className="flex items-center gap-1 mt-1">
+
+  {/* PREVIOUS MONTH */}
+  <button
+    type="button"
+    disabled={monthIndex <= 0}
+    onClick={() =>
+      onMonthChange(months[monthIndex - 1].key)
+    }
+    className="
+      h-9 w-9 shrink-0
+      rounded-md
+     border border-slate-600
+       bg-slate-800
+      text-white
+      text-sm font-black
+      disabled:opacity-30
+    "
+  >
+   ⏮️
+  </button>
+
+  {/* DROPDOWN BULAN */}
   <select
     value={selectedMonth}
     onChange={(e) => onMonthChange(e.target.value)}
     className="
       h-9
-  flex-1
-  min-w-0
-  truncate
-  rounded-md
-  border
-  border-white/30
-  px-2
-  text-[12px]
-  font-black
-  uppercase
-  tracking-wide
-  text-white-300
-  transition
-  bg-cyan-800
+      flex-1
+      min-w-0
+      truncate
+      rounded-md
+     border border-slate-600
+       bg-slate-800
+      px-2
+      text-[12px]
+      font-black
+      uppercase
+      tracking-wide
+      text-white
     "
   >
     {months.map((month) => (
       <option
         key={month.key}
         value={month.key}
-        className="bg-slate-900 text-white-300 border border-slate-600/60
-rounded-lg"
+        className="bg-slate-900 text-white"
       >
-       {month.label} 🗓️
+        {month.label} 🗓️
       </option>
     ))}
   </select>
 
-  {/* KIRA GAJI */}
+  {/* NEXT MONTH */}
   <button
     type="button"
-    onClick={onOpenSalary}
+    disabled={monthIndex >= months.length - 1}
+    onClick={() =>
+      onMonthChange(months[monthIndex + 1].key)
+    }
     className="
-     h-9
-  flex-1
-  min-w-0
-  truncate
-  rounded-md
-  border
-  border-white/30
-  px-2
-  text-[12px]
-  font-black
-  uppercase
-  tracking-wide
-  text-white-300
-  transition
-  bg-cyan-800
+      h-9 w-9 shrink-0
+      rounded-md
+   border border-slate-600
+       bg-slate-800
+      px-2
+      text-white
+      text-sm font-black
+      disabled:opacity-30
     "
-  >ANGGARAN GAJI 💰</button>
+  >
+    ⏭️
+  </button>
+
+  
+{/* KIRA GAJI */}
+<button
+  type="button"
+  onClick={onOpenSalary}
+  className="
+    h-9
+    w-24
+    shrink-0
+    rounded-md
+    px-2
+    text-[11px]
+    font-black
+    uppercase
+    tracking-wide
+    text-amber-300
+    transition
+    border border-slate-600
+       bg-slate-800
+    hover:bg-amber-900/40
+    active:scale-95
+  "
+>
+  GAJI 💰
+</button>
+
+
 </div>
 
-{/* =====================================
-      BUTANG PILIHAN BULAN
-      ===================================== */}
 
   <div className="
   mt-1
@@ -344,22 +385,22 @@ rounded-lg"
       py-1
       "
   >
-    <div className="text-[9px] font-black uppercase text-blue-200 ml-1.5  ">
+    <div className="text-[9px] font-black uppercase text-slate-200 ml-1.5  ">
       TARIKH / HARI
     </div>
 
-    <div className="text-[9px] font-black uppercase text-blue-200 ml-2">
+    <div className="text-[9px] font-black uppercase text-slate-200 ml-2">
       SYIF / MASA KERJA
     </div>
 
-    <div className="text-center text-[9px] font-black uppercase text-blue-200">
+    <div className="text-center text-[9px] font-black uppercase text-slate-200">
       OT
     </div>
 
-    <div className="text-center text-[9px] font-black uppercase text-blue-200">
+    <div className="text-center text-[9px] font-black uppercase text-slate-200">
       ELAUN
     </div>
-    <div className="text-center text-[9px] font-black uppercase text-blue-200">
+    <div className="text-center text-[9px] font-black uppercase text-slate-200">
       +/-
     </div>
   </div>
