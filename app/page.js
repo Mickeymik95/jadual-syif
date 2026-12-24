@@ -458,39 +458,32 @@ export default function Home() {
   // SIMPAN OT SAMBUNG
   // =========================================
 
-  function saveOtSambung() {
-    if (selectedDay === null || selectedDay === undefined) {
-      return;
-    }
+function saveOtSambung(field, value) {
+  if (selectedDay === null || selectedDay === undefined) {
+    return;
+  }
 
-    const cleanType = String(otType ?? "").trim();
+  setMonthData((prev) => ({
+    ...prev,
 
-    const cleanHours = String(otHours ?? "").trim();
+    [selectedMonth]: {
+      ...(prev[selectedMonth] || {
+        shifts: {},
+        otSambung: {},
+      }),
 
-    setMonthData((prev) => ({
-      ...prev,
+      otSambung: {
+        ...(prev[selectedMonth]?.otSambung || {}),
 
-      [selectedMonth]: {
-        ...(prev[selectedMonth] || {
-          shifts: {},
+        [selectedDay]: {
+          ...(prev[selectedMonth]?.otSambung?.[selectedDay] || {}),
 
-          otSambung: {},
-        }),
-
-        otSambung: {
-          ...((prev[selectedMonth]?.otSambung || {})),
-
-          [selectedDay]: {
-            type: cleanType,
-
-            hours: cleanHours,
-          },
+          [field]: value,
         },
       },
-    }));
-
-    closeOtModal();
-  }
+    },
+  }));
+}
 
   // =========================================
   // HARI MODAL
@@ -535,16 +528,24 @@ export default function Home() {
         onOpenOt={openOtModal}
       />
 
-      <OtModal
-        selectedDay={selectedDay}
-        weekday={selectedWeekday}
-        otType={otType}
-        otHours={otHours}
-        onTypeChange={setOtType}
-        onHoursChange={setOtHours}
-        onClose={closeOtModal}
-        onSave={saveOtSambung}
-      />
+     <OtModal
+  selectedDay={selectedDay}
+  weekday={selectedWeekday}
+  otType={otType}
+  otHours={otHours}
+
+  onTypeChange={(value) => {
+    setOtType(value);
+    saveOtSambung("type", value);
+  }}
+
+  onHoursChange={(value) => {
+    setOtHours(value);
+    saveOtSambung("hours", value);
+  }}
+
+  onClose={closeOtModal}
+/>
 
       {/* =====================================
           MODAL KIRA GAJI
