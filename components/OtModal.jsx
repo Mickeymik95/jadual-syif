@@ -79,7 +79,7 @@ export default function OtModal({
             autoCorrect="off"
             autoCapitalize="off"
             spellCheck={false}
-            className="h-10 w-full rounded-lg border border-slate-700 bg-slate-950 px-3 text-sm font-bold text-white outline-none placeholder:text-slate-600 focus:border-red-500"
+            className="h-10 w-full rounded-lg border border-slate-700 bg-slate-950 px-3 text-sm text-white outline-none placeholder:text-slate-600 focus:border-red-500"
           />
         </div>
 
