@@ -44,7 +44,7 @@ export default function OtModal({
 
         <div className="mb-4">
           <label className="mb-1 block text-[10px] font-bold uppercase text-slate-400">
-            Jenis OT / Perkara (Tulis apa² sahaja)
+            Jenis OT / Perkara
           </label>
 
           <input
@@ -65,7 +65,7 @@ export default function OtModal({
 
         <div className="mb-2">
           <label className="mb-1 block text-[10px] font-bold uppercase text-slate-400">
-            Jumlah Jam OT (isi jam sahaja)
+            Jumlah Jam OT
           </label>
 
           <input
