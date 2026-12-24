@@ -5,8 +5,6 @@ import { useEffect, useRef, useState } from "react";
 import DayRow from "./DayRow";
 
 export default function Calendar({
-  currentDate,
-  selectedMonth,
   selectedMonthDetails,
   days,
   shifts,

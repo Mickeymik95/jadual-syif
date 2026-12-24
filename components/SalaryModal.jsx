@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import jadualKWSP from "../data/kwsp.json";
 import SaveSalaryPDF from "./SaveSalaryPDF";
 
@@ -19,11 +19,6 @@ export default function SalaryModal({
 }) {
   const [basic, setBasic] = useState("");
 
-useEffect(() => {
-  if (!open) {
-    setBasic("");
-  }
-}, [open]);
 
 if (!open) return null;
 
@@ -135,6 +130,11 @@ const gajiBersih = gajiKasar - kwsp - socso - eis - sukan ;
     setBasic(value);
   }
 
+  function handleClose() {
+    setBasic("");
+    onClose();
+  }
+
 const monthIndex = months.findIndex(
   (month) => month.key === selectedMonth
 );
@@ -199,7 +199,7 @@ const nextMonth = months[monthIndex + 1];
 
           <button
             type="button"
-            onClick={onClose}
+            onClick={handleClose}
             className="
               flex
               h-9

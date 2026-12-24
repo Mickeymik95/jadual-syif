@@ -163,15 +163,13 @@ export default function Home() {
           const savedDetails = parseMonthKey(savedKey);
 
           if (savedDetails) {
-            setSelectedMonth(savedKey);
+            queueMicrotask(() => setSelectedMonth(savedKey));
           } else {
             const oldMonth = Number(savedKey);
 
             if (oldMonth >= 0 && oldMonth <= 11) {
               const now = new Date();
-              setSelectedMonth(
-                toMonthKey(new Date(now.getFullYear(), oldMonth, 1))
-              );
+              queueMicrotask(() => setSelectedMonth(toMonthKey(new Date(now.getFullYear(), oldMonth, 1))));
             }
           }
         }
@@ -202,14 +200,14 @@ export default function Home() {
             }
           });
 
-          setMonthData(emptyMonths);
+          queueMicrotask(() => setMonthData(emptyMonths));
         }
       }
     } catch (error) {
       console.error("Gagal membaca LocalStorage:", error);
     }
 
-    setLoaded(true);
+    queueMicrotask(() => setLoaded(true));
   }, []);
 
   // =========================================
@@ -290,7 +288,7 @@ export default function Home() {
         }
       );
     },
-    [currentDate, selectedMonthDetails, daysInMonth]
+    [selectedMonthDetails, daysInMonth]
   );
 
   // =========================================
@@ -513,13 +511,11 @@ function saveOtSambung(field, value) {
         onOpenSalary={() => setSalaryModalOpen(true)}
         months={monthOptions}
         selectedMonth={selectedMonth}
-        onMonthChange={handleMonthChange}
           monthData={monthData}
+          onMonthChange={handleMonthChange}
       />
 
       <Calendar
-        currentDate={currentDate}
-        selectedMonth={selectedMonth}
         selectedMonthDetails={selectedMonthDetails}
         days={days}
         shifts={shifts}
@@ -557,7 +553,6 @@ function saveOtSambung(field, value) {
         summary={summary}
         months={monthOptions}
         selectedMonth={selectedMonth}
-        onMonthChange={handleMonthChange} 
       />
       <Footer />
     </main>
