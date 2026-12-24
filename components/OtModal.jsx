@@ -52,7 +52,7 @@ export default function OtModal({
             name="ot-type-manual"
             value={otType}
             onChange={(e) => onTypeChange(e.target.value)}
-            placeholder="Contoh : OT Crowded / Malam Tahun Baru"
+            placeholder="Cth : OT Crowded / Malam Tahun Baru"
             autoComplete="off"
             autoCorrect="off"
             autoCapitalize="off"
@@ -74,7 +74,7 @@ export default function OtModal({
             inputMode="decimal"
             value={otHours}
             onChange={(e) => onHoursChange(e.target.value)}
-             placeholder="Contoh : 2.5 / -0.5 / 3"
+             placeholder="Cth : 2.5 / -0.5 / 3"
             autoComplete="off"
             autoCorrect="off"
             autoCapitalize="off"
