@@ -178,39 +178,37 @@ const otLebihKurang = (() => {
       </div>
     </div>
 
-    {/* OT NORMAL */}
-    <div
-      className="
-        rounded-md
-        border
-        border-slate-800
-        bg-slate-950
-        px-1.5
-        py-0.5
-      "
-    >
-      <div className="text-[10px] font-bold text-white-500">
-        OT NORMAL
-      </div>
-      <div className="flex items-center justify-between gap-1">
-  <div className="text-[10px] font-black text-cyan-400">
-    {summary.otNormal} Jam
-  </div>
 
-  {otLebihKurang && (
-    <div className={`
-      whitespace-nowrap
-      text-[9px]
-      font-black
-      uppercase
-      animate-pulse
-      ${otLebihKurang.color}
-    `}>
-      {otLebihKurang.text}
+       {/* =================================
+        ELAUN SYIF (BERSEBELAHAN KANAN)
+        ================================= */}
+        <div
+    className="
+      w-full
+      rounded-md
+      border
+      border-slate-800
+      bg-slate-950
+      px-2
+      py-0.5
+    "
+  >
+    <div className="text-[10px] font-bold text-white-500">
+      OT NORMAL
     </div>
-  )}
-</div>
+
+    <div className="flex items-center justify-between gap-2">
+      <div className="text-[10px] font-black text-cyan-400">
+        {summary.otNormal} Jam
+      </div>
+
+      {otLebihKurang && (
+        <div className={`${otLebihKurang.color} whitespace-nowrap text-[9px] font-black uppercase animate-pulse`}>
+          {otLebihKurang.text}
+        </div>
+      )}
     </div>
+  </div>
 
     {/* OT PH */}
     <div
@@ -230,43 +228,13 @@ const otLebihKurang = (() => {
         {summary.otPh} Jam
       </div>
     </div>
+  </div>
+{/* WRAPPER KHAS ELAUN SYIF */}
+<div className="w-full flex justify-center mt-0.5">
 
-    {/* =================================
-        JUMLAH OT (BERSEBELAHAN KIRI)
-        ================================= */}
     <div
       className="
-        rounded-md
-        border
-        border-slate-800
-        bg-slate-950
-        px-1.5
-        py-0.5
-        sm:col-span-2
-      "
-    >
-      <div className="text-[10px] font-bold text-white-400">
-        JUMLAH OT NORMAL + OT PH
-      </div>
-      <div className="flex items-center justify-between gap-1">
-        <div
-          className="
-            whitespace-nowrap
-            text-[12px]
-            font-black
-            text-cyan-400
-          "
-        >
-          {jumlahOt} Jam
-        </div>
-      </div>
-    </div>
-
-    {/* =================================
-        ELAUN SYIF (BERSEBELAHAN KANAN)
-        ================================= */}
-    <div
-      className="
+        w-full
         rounded-md
         border
         border-slate-800
@@ -274,6 +242,7 @@ const otLebihKurang = (() => {
         px-1.5
         py-0.5
         sm:col-span-1
+        justify-center
       "
     >
       <div className="text-[10px] font-bold text-white-500">
@@ -283,8 +252,8 @@ const otLebihKurang = (() => {
         RM {Number(summary.elaun || 0).toFixed(2)}
       </div>
     </div>
-  </div>
 
+</div>
 {/* OT LEBIH BULAN SEBELUMNYA */}
 {prevMonthOTLebih > 0 && (
 <div className="text-center leading-none mt-0.5">
