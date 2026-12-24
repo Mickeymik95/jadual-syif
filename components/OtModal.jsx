@@ -44,7 +44,7 @@ export default function OtModal({
 
         <div className="mb-4">
           <label className="mb-1 block text-[10px] font-bold uppercase text-slate-400">
-            Jenis OT / Perkara
+            Jenis OT / Perkara (Tulis apa² sahaja)
           </label>
 
           <input
@@ -52,7 +52,7 @@ export default function OtModal({
             name="ot-type-manual"
             value={otType}
             onChange={(e) => onTypeChange(e.target.value)}
-            placeholder="Boleh kosong / tulis apa sahaja"
+            placeholder="Contoh : OT Crowded / Malam Tahun Baru"
             autoComplete="off"
             autoCorrect="off"
             autoCapitalize="off"
@@ -65,7 +65,7 @@ export default function OtModal({
 
         <div className="mb-2">
           <label className="mb-1 block text-[10px] font-bold uppercase text-slate-400">
-            Jumlah Jam / tempoh masa OT
+            Jumlah Jam OT (isi jam sahaja)
           </label>
 
           <input
@@ -82,13 +82,6 @@ export default function OtModal({
             className="h-10 w-full rounded-lg border border-slate-700 bg-slate-950 px-3 text-sm font-bold text-white outline-none placeholder:text-slate-600 focus:border-red-500"
           />
         </div>
-
-        <p className="mb-5 text-[9px] text-slate-500">
-          Semua input dibenarkan. Contoh:
-          <span className="ml-1 font-bold text-red-400">
-            1.5 / 3 / -0.5
-          </span>
-        </p>
 
         {/* TUTUP */}
 
