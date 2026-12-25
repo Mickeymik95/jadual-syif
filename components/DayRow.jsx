@@ -246,7 +246,7 @@ onTouchStart={(e) => {
       "
     >
       {extra.type || "OT SAMBUNG"}
-      {extra.hours ? ` • ${extra.hours} Jam` : ""}
+      {extra.hours ? ` ▫️ ${extra.hours} Jam` : ""}
     </span>
   )}
 

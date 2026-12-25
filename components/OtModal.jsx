@@ -61,7 +61,7 @@ return (
 
     <div className="mb-4">
       <label className="mb-1 block text-[10px] font-bold uppercase text-slate-400">
-        Jenis OT / Apa² Jenis Catatan
+        Jenis OT atau Catatan
       </label>
 
       <input
@@ -108,9 +108,26 @@ return (
         onTypeChange("");
         onHoursChange("");
       }}
-      className="mt-2 h-10 w-full rounded-lg border border-red-800 bg-red-950 text-xs font-black text-red-400 transition hover:bg-red-900 hover:text-white"
+      className="mt-2 h-10 w-full rounded-lg border border-red-800 bg-red-900/50 text-xs font-black text-red-300 transition hover:bg-red-900 hover:text-white"
     >
       🗑️ PADAM OT
+    </button>
+    <button
+       type="button"
+  onClick={onClose}
+      className="mt-2 h-10 w-full 
+      rounded-lg 
+      border 
+      whitespace-nowrap
+    text-xs
+    font-black
+       border border-emerald-700
+    bg-emerald-950
+    text-emerald-400
+    hover:bg-emerald-800
+    hover:text-white"
+    >
+      💾 SIMPAN
     </button>
 
   </div>
