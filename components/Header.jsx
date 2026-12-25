@@ -314,19 +314,29 @@ const otLebihKurang = (() => {
   </div>
 
   {/* NEXT MONTH */}
-  <button
-    type="button"
-    disabled={monthIndex >= months.length - 1}
-    onClick={() =>
-      onMonthChange(months[monthIndex + 1].key)
-    }
-    className="
-      h-9 w-9 shrink-0
-      text-white
-      text-2xl font-black
-      disabled:opacity-30
-    "
-  >➡️</button>
+<button
+  type="button"
+  disabled={monthIndex >= months.length - 1}
+  onClick={() =>
+    onMonthChange(months[monthIndex + 1].key)
+  }
+  className="
+    h-9 w-9 shrink-0
+    text-white
+    text-2xl font-black
+    rounded-md
+
+    transition-all duration-150
+    active:scale-90
+    active:opacity-50
+    active:bg-slate-700
+
+    disabled:opacity-30
+    disabled:active:scale-100
+  "
+>
+  ➡️
+</button>
 
 </div>
 
