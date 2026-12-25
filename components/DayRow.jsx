@@ -242,7 +242,7 @@ onTouchStart={(e) => {
         font-black
         uppercase
         leading-3]
-        text-red-500
+        text-red-700
       "
     >
       {extra.type || "OT SAMBUNG"}
