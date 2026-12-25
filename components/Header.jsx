@@ -277,29 +277,26 @@ const otLebihKurang = (() => {
     className="
       h-9 w-9 shrink-0
       rounded-md
-     border border-slate-600
-       bg-slate-800
+      border border-slate-600
+      bg-slate-800
       text-white
       text-sm font-black
       disabled:opacity-30
     "
   >
-   ⏪
+    ⏪
   </button>
 
-  {/* DROPDOWN BULAN */}
-  <select
-    value={selectedMonth}
-    onChange={(e) => onMonthChange(e.target.value)}
+  {/* NAMA BULAN */}
+  <div
     className="
       h-9
       flex-1
       min-w-0
-      truncate
+      flex items-center justify-center
       rounded-md
-     border border-slate-600
-       bg-slate-800
-      px-2
+      border border-slate-600
+      bg-slate-800
       text-[12px]
       font-black
       uppercase
@@ -307,16 +304,8 @@ const otLebihKurang = (() => {
       text-cyan-300
     "
   >
-    {months.map((month) => (
-      <option
-        key={month.key}
-        value={month.key}
-        className="bg-slate-900 text-white"
-      >
-        {month.label} 🗓️
-      </option>
-    ))}
-  </select>
+    {months[monthIndex]?.label || "BULAN"}
+  </div>
 
   {/* NEXT MONTH */}
   <button
@@ -328,9 +317,8 @@ const otLebihKurang = (() => {
     className="
       h-9 w-9 shrink-0
       rounded-md
-   border border-slate-600
-       bg-slate-800
-      px-2
+      border border-slate-600
+      bg-slate-800
       text-white
       text-sm font-black
       disabled:opacity-30
@@ -339,32 +327,29 @@ const otLebihKurang = (() => {
     ⏩
   </button>
 
-  
-{/* KIRA GAJI */}
-<button
-  type="button"
-  onClick={onOpenSalary}
-  className="
-    h-9
-    w-24
-    shrink-0
-    rounded-md
-    px-2
-    text-[11px]
-    font-black
-    uppercase
-    tracking-wide
-    text-amber-200
-    transition
-    border border-slate-600
-       bg-slate-800
-    hover:bg-amber-900/40
-    active:scale-95
-  "
->
-  GAJI 💰
-</button>
-
+  {/* KIRA GAJI */}
+  <button
+    type="button"
+    onClick={onOpenSalary}
+    className="
+      h-9 w-24
+      shrink-0
+      rounded-md
+      px-2
+      text-[11px]
+      font-black
+      uppercase
+      tracking-wide
+      text-amber-200
+      transition
+      border border-slate-600
+      bg-slate-800
+      hover:bg-amber-900/40
+      active:scale-95
+    "
+  >
+    GAJI 💰
+  </button>
 
 </div>
 
