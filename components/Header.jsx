@@ -135,7 +135,7 @@ const otLebihKurang = (() => {
   <div
     className="
       grid
-      grid-cols-2
+      grid-cols-[53%_47%]
       gap-1
       sm:grid-cols-3
     "
@@ -265,11 +265,10 @@ const otLebihKurang = (() => {
 
  
 {/* PILIH BULAN + PREV/NEXT + KIRA GAJI */}
-<div className="flex items-center gap-1 mt-1">
+  <div className="flex items-center gap-1 mt-1">
 
   {/* WRAPPER PILIH BULAN */}
-<div className="flex w-full items-center rounded-md border border-slate-700
-      bg-slate-800">
+<div className="flex flex-1 min-w-0 items-center rounded-md border border-slate-700 bg-slate-800">
 
   {/* PREVIOUS MONTH */}
   <button
@@ -327,7 +326,7 @@ const otLebihKurang = (() => {
     type="button"
     onClick={onOpenSalary}
     className="
-      h-9 w-24
+      h-9 w-28
       shrink-0
       rounded-md
       px-2
