@@ -267,6 +267,10 @@ const otLebihKurang = (() => {
 {/* PILIH BULAN + PREV/NEXT + KIRA GAJI */}
 <div className="flex items-center gap-1 mt-1">
 
+  {/* WRAPPER PILIH BULAN */}
+<div className="flex w-full items-center rounded-md border border-slate-700
+      bg-slate-800">
+
   {/* PREVIOUS MONTH */}
   <button
     type="button"
@@ -277,8 +281,6 @@ const otLebihKurang = (() => {
     className="
       h-9 w-9 shrink-0
       rounded-md
-      border border-slate-700
-      bg-slate-800
       text-white
       text-2xl font-black
       disabled:opacity-30
@@ -294,9 +296,7 @@ const otLebihKurang = (() => {
       flex-1
       min-w-0
       flex items-center justify-center
-      rounded-md
-      border border-slate-800
-      bg-slate-800
+      border border-slate-700
       text-[12px]
       font-black
       uppercase
@@ -317,15 +317,15 @@ const otLebihKurang = (() => {
     className="
       h-9 w-9 shrink-0
       rounded-md
-      border border-slate-700
-      bg-slate-800
       text-white
       text-2xl font-black
       disabled:opacity-30
     "
   >
-  ⏭️
+    ⏭️
   </button>
+
+</div>
 
   {/* KIRA GAJI */}
   <button
@@ -355,7 +355,7 @@ const otLebihKurang = (() => {
 
 
   <div className="
-  mt-1
+  mt-0
   mb-0
   ">
 
