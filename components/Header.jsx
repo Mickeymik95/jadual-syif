@@ -271,20 +271,29 @@ const otLebihKurang = (() => {
 <div className="flex flex-1 min-w-0 items-center rounded-md border border-slate-700 bg-slate-800">
 
   {/* PREVIOUS MONTH */}
-  <button
-    type="button"
-    disabled={monthIndex <= 0}
-    onClick={() =>
-      onMonthChange(months[monthIndex - 1].key)
-    }
-    className="
-      h-9 w-9 shrink-0
-      text-white
-      text-2xl font-black
-      disabled:opacity-30
-      rounded-md
-    "
-  >⬅️</button>
+<button
+  type="button"
+  disabled={monthIndex <= 0}
+  onClick={() =>
+    onMonthChange(months[monthIndex - 1].key)
+  }
+  className="
+    h-9 w-9 shrink-0
+    text-white
+    text-2xl font-black
+    rounded-md
+
+    transition-all duration-150
+    active:scale-90
+    active:opacity-50
+    active:bg-slate-700
+
+    disabled:opacity-30
+    disabled:active:scale-100
+  "
+>
+  ⬅️
+</button>
 
   {/* NAMA BULAN */}
   <div
