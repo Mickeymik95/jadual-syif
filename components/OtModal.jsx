@@ -55,7 +55,6 @@ return (
 >
   SIMPAN 💾
 </button>
-</button>
     </div>
 
     {/* JENIS OT */}
