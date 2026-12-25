@@ -136,8 +136,8 @@ const otLebihKurang = (() => {
     className="
       grid
       grid-cols-[53%_47%]
-      gap-1
-      sm:grid-cols-3
+      gap-0.5
+      sm:grid-cols-2
     "
   >
     {/* KERJA NORMAL */}
