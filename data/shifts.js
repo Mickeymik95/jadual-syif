@@ -49,6 +49,7 @@ export function getShiftData(shift) {
       ot: 3.5,
       elaun: 15,
       bgColor: "bg-purple-400 border-purple-400 text-slate",
+      color: "text-purple-400"
     },
 
     "PH NS": {
@@ -56,6 +57,7 @@ export function getShiftData(shift) {
       ot: 3.5,
       elaun: 20,
       bgColor: "bg-purple-500 border-purple-500 text-slate",
+      color: "text-purple-500"
     },
 
     "CUTI/AL": {
