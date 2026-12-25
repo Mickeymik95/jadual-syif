@@ -284,7 +284,7 @@ const otLebihKurang = (() => {
       disabled:opacity-30
     "
   >
-    ⏪
+    ⏮️
   </button>
 
   {/* NAMA BULAN */}
@@ -324,7 +324,7 @@ const otLebihKurang = (() => {
       disabled:opacity-30
     "
   >
-    ⏩
+  ⏭️
   </button>
 
   {/* KIRA GAJI */}
