@@ -36,7 +36,7 @@ return (
         onClick={onClose}
         className="flex h-9 w-9 items-center justify-center rounded-lg border border-slate-700 bg-slate-800 font-black text-slate-300 hover:bg-red-900 hover:text-white"
       >
-        ❌
+        SIMPAN 💾
       </button>
     </div>
 
@@ -82,18 +82,6 @@ return (
         className="h-10 w-full rounded-lg border border-slate-700 bg-slate-950 px-3 text-sm text-white outline-none placeholder:text-slate-600 focus:border-red-500"
       />
     </div>
-
-    {/* SIMPAN OT */}
-
-    <button
-  type="button"
-  onClick={() => {
-    onClose();
-  }}
-  className="mt-4 h-10 w-full rounded-lg border border-emerald-700 bg-emerald-950 text-xs font-black text-emerald-400 transition hover:bg-emerald-800 hover:text-white"
->
-  💾 SELESAI
-</button>
 
     {/* CLEAR INPUT */}
 
