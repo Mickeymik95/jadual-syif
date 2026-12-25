@@ -53,7 +53,7 @@ return (
     hover:text-white
   "
 >
-  TUTUP ❌
+  ❌ TUTUP
 </button>
     </div>
 
