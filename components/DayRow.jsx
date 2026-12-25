@@ -405,27 +405,32 @@ rounded-lg
       >
 
         <button
-          type="button"
-          onClick={() => onOpenOt(day)}
-          className="
-            flex
-            mb-3
-            h-9.5
-            w-full
-            items-center
-            justify-center
-            rounded-md
-           border border-slate-700
-       bg-slate-800
-            text-[12px]
-            font-black
-            text-slate-300
-            hover:bg-blue-800
-          "
-          title="OT Sambung"
-        >
-        🛠️
-        </button>
+  type="button"
+  onClick={() => onOpenOt(day)}
+  className="
+    flex
+    mb-3
+    h-9.5
+    w-full
+    items-center
+    justify-center
+    rounded-md
+    border border-slate-700
+    bg-slate-800
+    text-[12px]
+    font-black
+    text-slate-300
+
+    transition-all duration-150
+    hover:bg-blue-800
+    active:scale-95
+    active:opacity-70
+    active:bg-blue-900
+  "
+  title="OT Sambung"
+>
+  🛠️
+</button>
 
       </div>
 
