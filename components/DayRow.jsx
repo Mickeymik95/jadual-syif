@@ -113,7 +113,7 @@ const dateBoxStyle = data.bgColor;
   grid-cols-[90px_1fr_35px_35px_35px]
   items-center
   gap-0.5
-  h-[38px]
+  h-9.5
   border-b
   border-slate-800
   px-1
@@ -129,8 +129,8 @@ const dateBoxStyle = data.bgColor;
       <div
         className={`
           flex
-          h-[38px]
-          min-h-[38px]
+          h-9.5
+          min-h-9.5
           flex-row
           items-center
           gap-1
@@ -220,7 +220,7 @@ onTouchStart={(e) => {
 }}
     className={`
       flex w-full items-center justify-between
-      ${hasExtra ? "min-h-[38px]" : shiftHeightClass}
+      ${hasExtra ? "min-h-9.5" : shiftHeightClass}
       rounded-md border px-2
       text-[9px] font-bold
       select-none
@@ -241,7 +241,7 @@ onTouchStart={(e) => {
         text-[8px]
         font-black
         uppercase
-        leading-[12px]
+        leading-3]
         text-red-500
       "
     >
@@ -263,7 +263,7 @@ onTouchStart={(e) => {
 {menuOpen && !isDragging && (
   <div
     className="
-      fixed inset-0 z-[9999]
+      fixed inset-0 z-9999
       flex items-end justify-center
       bg-black/60
     "
@@ -271,7 +271,7 @@ onTouchStart={(e) => {
   >
     <div
       className="
-       w-full max-w-[200px]
+       w-full max-w-50
        mb-20
 rounded-lg
         border border-slate-600
@@ -293,7 +293,7 @@ rounded-lg
               setMenuOpen(false);
             }}
             className={`
-              flex min-h-[30px] w-full
+              flex min-h-7.5 w-full
               items-center justify-center
               rounded-md border
               px-2 py-1.5
@@ -324,7 +324,7 @@ rounded-lg
 
 <div className="
   flex
-  h-[38px]
+  h-9.5
   items-center
   justify-center
   text-center
@@ -402,7 +402,7 @@ rounded-lg
       <div
         className="
           flex
-          h-[38px]
+          h-9.5
           items-center
           justify-center
         "
@@ -414,12 +414,11 @@ rounded-lg
           className="
             flex
             mb-3
-            h-[38px]
+            h-9.5
             w-full
             items-center
             justify-center
             rounded-md
-            border
            border border-slate-700
        bg-slate-800
             text-[12px]

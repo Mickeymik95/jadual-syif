@@ -280,7 +280,7 @@ const otLebihKurang = (() => {
       border border-slate-700
       bg-slate-800
       text-white
-      text-sm font-black
+      text-2xl font-black
       disabled:opacity-30
     "
   >
@@ -320,7 +320,7 @@ const otLebihKurang = (() => {
       border border-slate-700
       bg-slate-800
       text-white
-      text-sm font-black
+      text-2xl font-black
       disabled:opacity-30
     "
   >
@@ -348,7 +348,7 @@ const otLebihKurang = (() => {
       active:scale-95
     "
   >
-    GAJI 💰
+    💸 GAJI 💰
   </button>
 
 </div>
