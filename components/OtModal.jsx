@@ -22,7 +22,7 @@ return (
 
     <div className="mb-4 flex items-start justify-between">
       <div>
-        <h2 className="text-sm font-black uppercase tracking-wide text-red-400">
+        <h2 className="text-sm font-black uppercase tracking-wide text-slate-400">
           OT Sambung / Tolak OT
         </h2>
 
@@ -53,7 +53,7 @@ return (
     hover:text-white
   "
 >
-  ❌ TUTUP
+  ❌
 </button>
     </div>
 
@@ -100,19 +100,7 @@ return (
       />
     </div>
 
-    {/* CLEAR INPUT */}
-
-    <button
-      type="button"
-      onClick={() => {
-        onTypeChange("");
-        onHoursChange("");
-      }}
-      className="mt-2 h-10 w-full rounded-lg border border-red-800 bg-red-900/50 text-xs font-black text-red-300 transition hover:bg-red-900 hover:text-white"
-    >
-      🗑️ PADAM OT
-    </button>
-    <button
+  <button
        type="button"
   onClick={onClose}
       className="mt-2 h-10 w-full 
@@ -127,9 +115,21 @@ return (
     hover:bg-emerald-800
     hover:text-white"
     >
-      💾 SIMPAN
+      💾 SIMPAN & TUTUP
     </button>
 
+    {/* CLEAR INPUT */}
+
+    <button
+      type="button"
+      onClick={() => {
+        onTypeChange("");
+        onHoursChange("");
+      }}
+      className="mt-2 h-10 w-full rounded-lg border border-red-800 bg-red-900/50 text-xs font-black text-red-300 transition hover:bg-red-900 hover:text-white"
+    >
+      🗑️ PADAM OT
+    </button>
   </div>
 </div>
 

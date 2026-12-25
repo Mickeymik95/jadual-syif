@@ -110,7 +110,7 @@ const dateBoxStyle = data.bgColor;
      className={`
   relative
   grid
-  grid-cols-[90px_1fr_35px_35px_35px]
+  grid-cols-[80px_1fr_35px_35px_35px]
   items-center
   gap-0.5
   h-9.5
