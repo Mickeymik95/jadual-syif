@@ -280,14 +280,12 @@ const otLebihKurang = (() => {
     }
     className="
       h-9 w-9 shrink-0
-      rounded-md
       text-white
       text-2xl font-black
       disabled:opacity-30
+      rounded-md
     "
-  >
-    ⏮️
-  </button>
+  >⬅️</button>
 
   {/* NAMA BULAN */}
   <div
@@ -296,12 +294,12 @@ const otLebihKurang = (() => {
       flex-1
       min-w-0
       flex items-center justify-center
-      border border-slate-700
       text-[12px]
       font-black
       uppercase
       tracking-wide
       text-cyan-300
+      border border-slate-700
     "
   >
     {months[monthIndex]?.label || "BULAN"}
@@ -316,14 +314,11 @@ const otLebihKurang = (() => {
     }
     className="
       h-9 w-9 shrink-0
-      rounded-md
       text-white
       text-2xl font-black
       disabled:opacity-30
     "
-  >
-    ⏭️
-  </button>
+  >➡️</button>
 
 </div>
 
@@ -336,7 +331,7 @@ const otLebihKurang = (() => {
       shrink-0
       rounded-md
       px-2
-      text-[11px]
+      text-[12px]
       font-black
       uppercase
       tracking-wide
