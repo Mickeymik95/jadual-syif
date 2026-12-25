@@ -420,7 +420,7 @@ rounded-lg
             justify-center
             rounded-md
             border
-           border border-slate-600
+           border border-slate-700
        bg-slate-800
             text-[12px]
             font-black
