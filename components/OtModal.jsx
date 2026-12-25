@@ -32,12 +32,23 @@ return (
       </div>
 
       <button
-        type="button"
-        onClick={onClose}
-        className="flex h-9 w-9 items-center justify-center rounded-lg border border-slate-700 bg-slate-800 font-black text-slate-300 hover:bg-red-900 hover:text-white"
-      >
-        SIMPAN 💾
-      </button>
+  type="button"
+  onClick={onClose}
+  className="
+    flex h-9 items-center justify-center
+    gap-2 rounded-lg
+    border border-emerald-700
+    bg-emerald-950
+    px-4
+    text-xs font-black
+    text-emerald-400
+    transition
+    hover:bg-emerald-800
+    hover:text-white
+  "
+>
+  💾 SELESAI
+</button>
     </div>
 
     {/* JENIS OT */}
