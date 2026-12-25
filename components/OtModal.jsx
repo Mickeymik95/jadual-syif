@@ -53,7 +53,7 @@ return (
     hover:text-white
   "
 >
-  SIMPAN 💾
+  TUTUP ❌
 </button>
     </div>
 
