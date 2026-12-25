@@ -295,7 +295,7 @@ const otLebihKurang = (() => {
       min-w-0
       flex items-center justify-center
       rounded-md
-      border border-slate-600
+      border border-slate-800
       bg-slate-800
       text-[12px]
       font-black
