@@ -341,28 +341,32 @@ const otLebihKurang = (() => {
 </div>
 
   {/* KIRA GAJI */}
-  <button
-    type="button"
-    onClick={onOpenSalary}
-    className="
-      h-9 w-28
-      shrink-0
-      rounded-md
-      px-2
-      text-[12px]
-      font-black
-      uppercase
-      tracking-wide
-      text-amber-200
-      transition
-      border border-slate-700
-      bg-slate-800
-      hover:bg-amber-900/40
-      active:scale-95
-    "
-  >
-    💸 GAJI 💰
-  </button>
+<button
+  type="button"
+  onClick={onOpenSalary}
+  className="
+    h-9 w-28
+    shrink-0
+    rounded-md
+    px-2
+    text-[12px]
+    font-black
+    uppercase
+    tracking-wide
+    text-amber-200
+
+    border border-slate-700
+    bg-slate-800
+
+    transition-all duration-150
+    hover:bg-amber-900/40
+    active:scale-95
+    active:opacity-70
+    active:bg-amber-900/60
+  "
+>
+  💸 GAJI 💰
+</button>
 
 </div>
 
