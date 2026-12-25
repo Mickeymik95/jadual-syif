@@ -76,14 +76,14 @@ export function getShiftData(shift) {
       type: "OFF",
       ot: 0,
       elaun: 0,
-      bgColor: "bg-slate-300 border-slate-300 text-black",
+      bgColor: "bg-white border-white text-black",
     },
 
     "REST": {
       type: "OFF",
       ot: 0,
       elaun: 0,
-      bgColor: "bg-slate-300 border-slate-300 text-black",
+      bgColor: "bg-white border-white text-black",
     },
   };
 
