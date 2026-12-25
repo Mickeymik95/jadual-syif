@@ -335,17 +335,13 @@ rounded-lg
       className={`
         text-[10px]
         font-black
-        ${
-          totalOt < 0
-            ? "text-red-400"
-            : data.color
-        }
+        text-slate-300
       `}
     >
       {Number(totalOt.toFixed(1))} J
     </span>
   ) : (
-    <span className="text-[10px] text-slate-700">
+    <span className="text-[10px] text-slate-300">
       —
     </span>
   )}
@@ -374,7 +370,7 @@ rounded-lg
   className={`
     text-[10px]
     font-black
-    ${data.color}
+    text-slate-300
   `}
 >
   RM {data.elaun}
@@ -384,7 +380,7 @@ rounded-lg
           <span
             className="
               text-[10px]
-              text-slate-700
+              text-slate-300
             "
           >
             —

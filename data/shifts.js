@@ -34,56 +34,56 @@ export function getShiftData(shift) {
       type: "NORMAL",
       ot: 3.5,
       elaun: 20,
-      bgColor: "bg-neutral-700 border-neutral-700 text-white",
+      bgColor: "bg-neutral-700 border-neutral-700 text-slate",
     },
 
     "OD NS": {
       type: "NORMAL",
       ot: 11.5,
       elaun: 20,
-      bgColor: "bg-neutral-900 border-neutral-900 text-white",
+      bgColor: "bg-neutral-900 border-neutral-900 text-slate",
     },
 
     "PH DS": {
       type: "PH",
       ot: 3.5,
       elaun: 15,
-      bgColor: "bg-purple-400 border-purple-400 text-white",
+      bgColor: "bg-purple-400 border-purple-400 text-slate",
     },
 
     "PH NS": {
       type: "PH",
       ot: 3.5,
       elaun: 20,
-      bgColor: "bg-purple-500 border-purple-500 text-white",
+      bgColor: "bg-purple-500 border-purple-500 text-slate",
     },
 
     "CUTI/AL": {
       type: "OFF",
       ot: 0,
       elaun: 0,
-      bgColor: "bg-blue-500 border-blue-500 text-white",
+      bgColor: "bg-blue-500 border-blue-500 text-slate",
     },
 
     "MC": {
       type: "OFF",
       ot: 0,
       elaun: 0,
-      bgColor: "bg-red-600 border-red-600 text-white",
+      bgColor: "bg-red-600 border-red-600 text-slate",
     },
 
     "OFF": {
       type: "OFF",
       ot: 0,
       elaun: 0,
-      bgColor: "bg-white border-white text-black",
+      bgColor: "bg-slate-200 border-slate-200 text-black",
     },
 
     "REST": {
       type: "OFF",
       ot: 0,
       elaun: 0,
-      bgColor: "bg-white border-white text-black",
+      bgColor: "bg-slate-200 border-slate-200 text-black",
     },
   };
 
@@ -91,7 +91,7 @@ export function getShiftData(shift) {
     type: "OFF",
     ot: 0,
     elaun: 0,
-    color: "text-white",
-    bgColor: "bg-slate-950 border-slate-950 text-white",
+    color: "text-slate",
+    bgColor: "bg-slate-950 border-slate-950 text-slate",
   };
 }
