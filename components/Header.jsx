@@ -277,7 +277,7 @@ const otLebihKurang = (() => {
     className="
       h-9 w-9 shrink-0
       rounded-md
-      border border-slate-600
+      border border-slate-700
       bg-slate-800
       text-white
       text-sm font-black
@@ -317,7 +317,7 @@ const otLebihKurang = (() => {
     className="
       h-9 w-9 shrink-0
       rounded-md
-      border border-slate-600
+      border border-slate-700
       bg-slate-800
       text-white
       text-sm font-black
@@ -342,7 +342,7 @@ const otLebihKurang = (() => {
       tracking-wide
       text-amber-200
       transition
-      border border-slate-600
+      border border-slate-700
       bg-slate-800
       hover:bg-amber-900/40
       active:scale-95
