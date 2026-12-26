@@ -115,7 +115,7 @@ return (
     hover:bg-emerald-800
     hover:text-white"
     >
-      💾 SIMPAN & TUTUP
+      💾 SIMPAN
     </button>
 
     {/* CLEAR INPUT */}
