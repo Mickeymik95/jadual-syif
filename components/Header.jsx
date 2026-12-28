@@ -272,23 +272,23 @@ const otLebihKurang = (() => {
   <button
     type="button"
     onClick={onOpenBudget}
-    className="h-9 w-full rounded-md border border-slate-700 bg-slate-800 text-[11px] font-black text-cyan-300 active:scale-95"
+    className="h-7 w-full rounded-md border border-slate-700 bg-slate-800 text-[11px] font-black text-amber-200 active:scale-95"
   >
-    📊 BAJET
+    📊 BAJET 💸
   </button>
 
   <button
     type="button"
     onClick={onOpenSalary}
-    className="h-9 w-full rounded-md border border-slate-700 bg-slate-800 text-[11px] font-black text-amber-200 active:scale-95"
+    className="h-7 w-full rounded-md border border-slate-700 bg-slate-800 text-[11px] font-black text-amber-200 active:scale-95"
   >
-    💸 GAJI
+    💷 GAJI 💰
   </button>
 
 </div>
 
 {/* NAMA BULAN */}
-<div className="mt-1 flex h-8 w-full items-center justify-center rounded-md border border-slate-700 bg-slate-800 text-[12px] font-black uppercase tracking-wide text-cyan-300">
+<div className="mt-1 flex h-7 w-full items-center justify-center rounded-md border border-slate-700 bg-slate-800 text-[12px] font-black uppercase tracking-wide text-cyan-300">
   {months[monthIndex]?.label || "BULAN"}
 </div>
 
