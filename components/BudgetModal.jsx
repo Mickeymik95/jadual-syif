@@ -272,7 +272,7 @@ return (
   <button
     type="button"
     onClick={onClose}
-    className="w-full rounded-md border border-slate-700 bg-slate-800 p-2.5 text-xs font-bold text-slate-200 active:bg-slate-700"
+    className="w-full rounded-md border border-slate-700 bg-slate-800 p-2.5 text-xs font-bold text-red-400 active:bg-slate-700"
   >
     TUTUP
   </button>
