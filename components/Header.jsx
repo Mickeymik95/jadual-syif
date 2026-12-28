@@ -269,39 +269,64 @@ const otLebihKurang = (() => {
 {/* BAJET + GAJI */}
 <div className="grid grid-cols-2 gap-1 mt-1">
 
-  {/* BAJET */}
+  {/* PREVIOUS MONTH */}
   <button
     type="button"
-   onClick={() => {
-  console.log("BUTANG BAJET DIKLIK");
-  onOpenBudget?.();
-}}
+    disabled={monthIndex <= 0}
+    onClick={() =>
+      onMonthChange(months[monthIndex - 1].key)
+    }
     className="
-      h-7
-      w-full
+      h-9 w-9 shrink-0
+      text-white
+      text-2xl font-black
+      disabled:opacity-30
       rounded-md
-      px-2
+    "
+  >⬅️</button>
+
+  {/* NAMA BULAN */}
+  <div
+    className="
+      h-9
+      flex-1
+      min-w-0
+      flex items-center justify-center
       text-[12px]
       font-black
       uppercase
       tracking-wide
       text-emerald-400
       border border-slate-700
-      bg-slate-800
-      hover:bg-cyan-900/40
-      active:scale-95
     "
   >
-    📊 BAJET 💸
-  </button>
+    {months[monthIndex]?.label || "BULAN"}
+  </div>
 
-  {/* GAJI */}
+  {/* NEXT MONTH */}
+  <button
+    type="button"
+    disabled={monthIndex >= months.length - 1}
+    onClick={() =>
+      onMonthChange(months[monthIndex + 1].key)
+    }
+    className="
+      h-9 w-9 shrink-0
+      text-white
+      text-2xl font-black
+      disabled:opacity-30
+    "
+  >➡️</button>
+
+</div>
+
+  {/* KIRA GAJI */}
   <button
     type="button"
     onClick={onOpenSalary}
     className="
-      h-7
-      w-full
+      h-9 w-28
+      shrink-0
       rounded-md
       px-2
       text-[12px]
@@ -309,13 +334,14 @@ const otLebihKurang = (() => {
       uppercase
       tracking-wide
       text-amber-200
+      transition
       border border-slate-700
       bg-slate-800
       hover:bg-amber-900/40
       active:scale-95
     "
   >
-    💷 GAJI 💰
+    💸 GAJI 💰
   </button>
 
 </div>

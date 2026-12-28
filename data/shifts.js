@@ -2,11 +2,11 @@
 
 export const SHIFT_OPTIONS = [
   { value: "DS", label: "PAGI / 0700 - 1500" },
-  { value: "OD DS", label: "KERJA OFF DAY PAGI" },
+  { value: "OD DS", label: "OD PAGI / 0630 - 1900" },
   { value: "NS", label: "MALAM / 1900 - 0300" },
-  { value: "OD NS", label: "KERJA OFF DAY MALAM" },
-  { value: "OFF", label: "OFF DAY" },
-  { value: "REST", label: "REST DAY" },
+  { value: "OD NS", label: "OD MALAM / 1830 - 0700" },
+  { value: "OFF", label: "OFF" },
+  { value: "REST", label: "REST" },
   { value: "PH DS", label: "PH PAGI / 0700 - 1500" },
   { value: "PH NS", label: "PH MALAM / 1900 - 0300" },
   { value: "CUTI/AL", label: "CUTI / AL / ML / EL" },
