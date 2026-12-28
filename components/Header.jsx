@@ -267,106 +267,30 @@ const otLebihKurang = (() => {
  
 
 {/* BAJET + GAJI */}
-<div className="grid grid-cols-2 gap-1 mt-1">
+<div className="mt-1 grid grid-cols-2 gap-1">
 
-  {/* PREVIOUS MONTH */}
   <button
     type="button"
-    disabled={monthIndex <= 0}
-    onClick={() =>
-      onMonthChange(months[monthIndex - 1].key)
-    }
-    className="
-      h-9 w-9 shrink-0
-      text-white
-      text-2xl font-black
-      disabled:opacity-30
-      rounded-md
-    "
-  >⬅️</button>
-
-  {/* NAMA BULAN */}
-  <div
-    className="
-      h-9
-      flex-1
-      min-w-0
-      flex items-center justify-center
-      text-[12px]
-      font-black
-      uppercase
-      tracking-wide
-      text-emerald-400
-      border border-slate-700
-    "
+    onClick={onOpenBudget}
+    className="h-9 w-full rounded-md border border-slate-700 bg-slate-800 text-[11px] font-black text-cyan-300 active:scale-95"
   >
-    {months[monthIndex]?.label || "BULAN"}
-  </div>
+    📊 BAJET
+  </button>
 
-  {/* NEXT MONTH */}
-  <button
-    type="button"
-    disabled={monthIndex >= months.length - 1}
-    onClick={() =>
-      onMonthChange(months[monthIndex + 1].key)
-    }
-    className="
-      h-9 w-9 shrink-0
-      text-white
-      text-2xl font-black
-      disabled:opacity-30
-    "
-  >➡️</button>
-
-</div>
-
-  {/* KIRA GAJI */}
   <button
     type="button"
     onClick={onOpenSalary}
-    className="
-      h-9 w-28
-      shrink-0
-      rounded-md
-      px-2
-      text-[12px]
-      font-black
-      uppercase
-      tracking-wide
-      text-amber-200
-      transition
-      border border-slate-700
-      bg-slate-800
-      hover:bg-amber-900/40
-      active:scale-95
-    "
+    className="h-9 w-full rounded-md border border-slate-700 bg-slate-800 text-[11px] font-black text-amber-200 active:scale-95"
   >
-    💸 GAJI 💰
+    💸 GAJI
   </button>
 
 </div>
 
-{/* PILIH BULAN */}
-<div className="
-  mt-1
-  flex w-full items-center
-  rounded-md
-  border border-slate-700
-  bg-slate-800
-  h-7
-">
-  {/* NAMA BULAN */}
-  <div className="
-    h-9 flex-1 min-w-0
-    flex items-center justify-center
-    text-[12px] font-black
-    uppercase tracking-wide
-    text-cyan-300
-  ">
-    {months[monthIndex]?.label || "BULAN"}
-  </div>
+{/* NAMA BULAN */}
+<div className="mt-1 flex h-8 w-full items-center justify-center rounded-md border border-slate-700 bg-slate-800 text-[12px] font-black uppercase tracking-wide text-cyan-300">
+  {months[monthIndex]?.label || "BULAN"}
 </div>
-
 
 
   <div className="
@@ -406,8 +330,7 @@ const otLebihKurang = (() => {
   </div>
 
       </div>
-</div>
-
+    </div>
     </section>
   );
 }
