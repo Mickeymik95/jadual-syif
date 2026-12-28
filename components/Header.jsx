@@ -1,5 +1,5 @@
 "use client";
-
+import { useState } from "react";
 import { kiraOTNormal } from "../data/kiraanOT";
 
 export default function Header({
@@ -8,7 +8,8 @@ export default function Header({
   months,
   selectedMonth,
   onMonthChange,
-    monthData,
+  monthData,
+  onOpenBudget,
 }) {
 
 const monthIndex = months.findIndex(
@@ -264,70 +265,43 @@ const otLebihKurang = (() => {
 )}
 
  
-{/* PILIH BULAN + PREV/NEXT + KIRA GAJI */}
-  <div className="flex items-center gap-1 mt-1">
 
-  {/* WRAPPER PILIH BULAN */}
-<div className="flex flex-1 min-w-0 items-center rounded-md border border-slate-700 bg-slate-800">
+{/* BAJET + GAJI */}
+<div className="grid grid-cols-2 gap-1 mt-1">
 
-  {/* PREVIOUS MONTH */}
+  {/* BAJET */}
   <button
     type="button"
-    disabled={monthIndex <= 0}
-    onClick={() =>
-      onMonthChange(months[monthIndex - 1].key)
-    }
+   onClick={() => {
+  console.log("BUTANG BAJET DIKLIK");
+  onOpenBudget?.();
+}}
     className="
-      h-9 w-9 shrink-0
-      text-white
-      text-2xl font-black
-      disabled:opacity-30
+      h-7
+      w-full
       rounded-md
-    "
-  >⬅️</button>
-
-  {/* NAMA BULAN */}
-  <div
-    className="
-      h-9
-      flex-1
-      min-w-0
-      flex items-center justify-center
+      px-2
       text-[12px]
       font-black
       uppercase
       tracking-wide
-      text-cyan-300
+      text-emerald-400
       border border-slate-700
+      bg-slate-800
+      hover:bg-cyan-900/40
+      active:scale-95
     "
   >
-    {months[monthIndex]?.label || "BULAN"}
-  </div>
+    📊 BAJET 💸
+  </button>
 
-  {/* NEXT MONTH */}
-  <button
-    type="button"
-    disabled={monthIndex >= months.length - 1}
-    onClick={() =>
-      onMonthChange(months[monthIndex + 1].key)
-    }
-    className="
-      h-9 w-9 shrink-0
-      text-white
-      text-2xl font-black
-      disabled:opacity-30
-    "
-  >➡️</button>
-
-</div>
-
-  {/* KIRA GAJI */}
+  {/* GAJI */}
   <button
     type="button"
     onClick={onOpenSalary}
     className="
-      h-9 w-28
-      shrink-0
+      h-7
+      w-full
       rounded-md
       px-2
       text-[12px]
@@ -335,17 +309,38 @@ const otLebihKurang = (() => {
       uppercase
       tracking-wide
       text-amber-200
-      transition
       border border-slate-700
       bg-slate-800
       hover:bg-amber-900/40
       active:scale-95
     "
   >
-    💸 GAJI 💰
+    💷 GAJI 💰
   </button>
 
 </div>
+
+{/* PILIH BULAN */}
+<div className="
+  mt-1
+  flex w-full items-center
+  rounded-md
+  border border-slate-700
+  bg-slate-800
+  h-7
+">
+  {/* NAMA BULAN */}
+  <div className="
+    h-9 flex-1 min-w-0
+    flex items-center justify-center
+    text-[12px] font-black
+    uppercase tracking-wide
+    text-cyan-300
+  ">
+    {months[monthIndex]?.label || "BULAN"}
+  </div>
+</div>
+
 
 
   <div className="

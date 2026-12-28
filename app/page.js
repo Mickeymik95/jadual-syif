@@ -9,7 +9,8 @@ import SalaryModal from "../components/SalaryModal";
 import { getShiftData } from "../data/shifts";
 import Footer from "@/components/Footer";
 export const dynamic = "force-dynamic";
-
+import BudgetModal from "../components/BudgetModal";
+console.log("BudgetModal:", BudgetModal);
 const STORAGE_KEY = "jadual-syif-data-v4";
 
 const MONTHS = [
@@ -84,6 +85,7 @@ export default function Home() {
     () => createMonthOptions(currentDate),
     [currentDate]
   );
+  const [showBudget, setShowBudget] = useState(false);
 
   // =========================================
   // BULAN DIPILIH
@@ -98,6 +100,15 @@ export default function Home() {
       year: currentDate.getFullYear(),
       month: currentDate.getMonth(),
     };
+
+ const budgetMonthIndex = monthOptions.findIndex(
+  (month) => month.key === selectedMonth
+);
+
+const budgetNextMonth =
+  budgetMonthIndex >= 0
+    ? monthOptions[budgetMonthIndex + 1]
+    : null;
 
   // =========================================
   // DATA 13 BULAN
@@ -509,20 +520,24 @@ function saveOtSambung(field, value) {
       <Header
         summary={summary}
         onOpenSalary={() => setSalaryModalOpen(true)}
+            onOpenBudget={() => setShowBudget(true)}
+        
         months={monthOptions}
         selectedMonth={selectedMonth}
           monthData={monthData}
           onMonthChange={handleMonthChange}
       />
-
-      <Calendar
-        selectedMonthDetails={selectedMonthDetails}
-        days={days}
-        shifts={shifts}
-        otSambung={otSambung}
-        onShiftChange={handleShiftChange}
-        onOpenOt={openOtModal}
-      />
+<Calendar
+  selectedMonthDetails={selectedMonthDetails}
+  days={days}
+  shifts={shifts}
+  otSambung={otSambung}
+  onShiftChange={handleShiftChange}
+  onOpenOt={openOtModal}
+  months={monthOptions}
+  selectedMonth={selectedMonth}
+  onMonthChange={handleMonthChange}
+/>
 
      <OtModal
   selectedDay={selectedDay}
@@ -554,6 +569,13 @@ function saveOtSambung(field, value) {
         months={monthOptions}
         selectedMonth={selectedMonth}
       />
+<BudgetModal
+ open={showBudget}
+  onClose={() => setShowBudget(false)}
+  selectedMonth={selectedMonth}
+  selectedMonthLabel={budgetNextMonth?.label}
+/>
+
       <Footer />
     </main>
   );
