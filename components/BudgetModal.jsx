@@ -146,7 +146,7 @@ return (
           <div key={index} className="mb-1 grid grid-cols-[1fr_70px_30px] gap-2">
             <input
               value={item.nama}
-              placeholder="Nama pendapatan Cth : gaji / bonus"
+              placeholder="Cth : gaji / bonus"
               onChange={(e) => {
                 const baru = [...pendapatan];
                 baru[index].nama = e.target.value;
@@ -212,7 +212,7 @@ return (
 
         <input
           value={item.nama}
-          placeholder="Nama perbelanjaan Cth : Rumah / Kereta / Motor"
+          placeholder="Cth : Rumah / Kereta / Motor"
           onChange={(e) => {
             const baru = [...perbelanjaan];
             baru[index].nama = e.target.value;
