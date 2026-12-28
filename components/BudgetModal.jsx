@@ -70,7 +70,7 @@ useEffect(() => {
 
 return (
   <div className="fixed inset-0 z-[100] flex h-[100dvh] w-full flex-col bg-slate-950">
-    <div className="mx-auto flex h-full w-full max-w-2xl flex-col overflow-y-auto bg-slate-900 p-2">
+    <div className="mx-auto flex h-full w-full max-w-2xl min-h-0 flex-col overflow-hidden bg-slate-900 p-2">
 
 
 {/* HEADER */}
@@ -146,7 +146,7 @@ return (
           <div key={index} className="mb-1 grid grid-cols-[1fr_70px_30px] gap-2">
             <input
               value={item.nama}
-              placeholder="Nama pendapatan"
+              placeholder="Nama pendapatan Cth : gaji / bonus"
               onChange={(e) => {
                 const baru = [...pendapatan];
                 baru[index].nama = e.target.value;
@@ -187,21 +187,22 @@ return (
       </section>
 
     
-{/* PERBELANJAAN */}
-<section className="mb-2 rounded-lg bg-slate-800/50 p-2">
 
-  <h3 className="mb-2 text-xs font-bold text-red-300">
+{/* PERBELANJAAN */}
+<section className="mb-2 flex min-h-0 flex-1 flex-col rounded-lg bg-slate-800/50 p-2">
+
+  <h3 className="mb-2 shrink-0 text-xs font-bold text-red-300">
     2. PERBELANJAAN
   </h3>
 
-  <div className="mb-1 grid grid-cols-[1fr_70px_30px] gap-2 text-[9px] text-slate-500">
+  <div className="mb-1 grid shrink-0 grid-cols-[1fr_70px_30px] gap-2 text-[9px] text-slate-500">
     <span>PERKARA</span>
     <span>JUMLAH (RM)</span>
     <span></span>
   </div>
 
   {/* SENARAI SCROLL */}
-  <div className="max-h-64 overflow-y-auto overscroll-contain pr-1">
+  <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain pr-1">
 
     {perbelanjaan.map((item, index) => (
       <div
@@ -211,7 +212,7 @@ return (
 
         <input
           value={item.nama}
-          placeholder="Nama perbelanjaan"
+          placeholder="Nama perbelanjaan Cth : Rumah / Kereta / Motor"
           onChange={(e) => {
             const baru = [...perbelanjaan];
             baru[index].nama = e.target.value;
@@ -258,7 +259,7 @@ return (
         { nama: "", jumlah: "" }
       ])
     }
-    className="mt-2 w-full rounded-md bg-slate-700/70 p-2 text-[10px] font-semibold text-slate-300 active:bg-slate-600"
+    className="mt-2 w-full shrink-0 rounded-md bg-slate-700/70 p-2 text-[10px] font-semibold text-slate-300 active:bg-slate-600"
   >
     + TAMBAH PERBELANJAAN
   </button>
