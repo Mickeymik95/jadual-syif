@@ -66,6 +66,36 @@ useEffect(() => {
       maximumFractionDigits: 2,
     })}`;
 
+  const copyPreviousExpenses = () => {
+  if (!selectedMonth) return;
+
+  const [year, month] = selectedMonth.split("-").map(Number);
+
+  const previousDate = new Date(year, month - 2, 1);
+
+  const previousKey = `jadual-syif-budget-${
+    previousDate.getFullYear()
+  }-${String(previousDate.getMonth() + 1).padStart(2, "0")}`;
+
+  try {
+    const saved = localStorage.getItem(previousKey);
+    const data = saved ? JSON.parse(saved) : null;
+
+    if (!data?.perbelanjaan?.length) {
+      alert("Tiada perbelanjaan bulan sebelumnya.");
+      return;
+    }
+
+    setPerbelanjaan(
+      data.perbelanjaan.map((item) => ({
+        nama: item.nama || "",
+        jumlah: item.jumlah || "",
+      }))
+    );
+  } catch {
+    alert("Gagal menyalin perbelanjaan.");
+  }
+};
   
 
 return (
@@ -191,9 +221,21 @@ return (
 {/* PERBELANJAAN */}
 <section className="mb-2 flex min-h-0 flex-1 flex-col rounded-lg bg-slate-800/50 p-2">
 
-  <h3 className="mb-2 shrink-0 text-xs font-bold text-red-300">
+  <div className="mb-2 flex shrink-0 items-center justify-between">
+
+  <h3 className="text-xs font-bold text-red-300">
     2. PERBELANJAAN
   </h3>
+
+  <button
+    type="button"
+    onClick={copyPreviousExpenses}
+    className="rounded-md border border-cyan-800/50 bg-cyan-950/50 px-2 py-1 text-[9px] font-bold text-cyan-300 active:bg-cyan-900"
+  >
+    📋 SALIN BULAN LEPAS
+  </button>
+
+</div>
 
   <div className="mb-1 grid shrink-0 grid-cols-[1fr_70px_30px] gap-2 text-[9px] text-slate-500">
     <span>PERKARA</span>
