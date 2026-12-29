@@ -299,35 +299,6 @@ function handleCalendarTouchEnd(event) {
   }
 }
 
-function handleCalendarTouchEnd(event) {
-  if (!monthSwipeRef.current || dragRef.current) return;
-
-  const touch = event.changedTouches[0];
-
-  const diffX = touch.clientX - monthSwipeRef.current.x;
-  const diffY = touch.clientY - monthSwipeRef.current.y;
-
-  monthSwipeRef.current = null;
-
-  // Pastikan gerakan mendatar
-  if (Math.abs(diffX) < 80) return;
-  if (Math.abs(diffX) < Math.abs(diffY) * 1.3) return;
-
-  const index = months.findIndex(
-    (month) => month.key === selectedMonth
-  );
-
-  if (index === -1) return;
-
-  if (diffX < 0 && index < months.length - 1) {
-    onMonthChange(months[index + 1].key);
-  }
-
-  if (diffX > 0 && index > 0) {
-    onMonthChange(months[index - 1].key);
-  }
-}
-
   return (
     <section className="mx-auto max-w-md px-1 py-1">
       <div
