@@ -253,23 +253,15 @@ function finishDrag() {
   const today = new Date();
 
 
-  const monthSwipeRef = useRef(null);
+  
+const monthSwipeRef = useRef(null);
 
 function handleCalendarTouchStart(event) {
   if (dragRef.current) return;
 
- if (event.target.closest("button, input, select")) {
-  // Benarkan swipe pada kawasan DayRow,
-  // kecuali butang dan input
-  const row = event.target.closest("[data-shift-day]");
-  if (!row) return;
-}
-
-  const touch = event.touches[0];
-
   monthSwipeRef.current = {
-    x: touch.clientX,
-    y: touch.clientY,
+    x: event.touches[0].clientX,
+    y: event.touches[0].clientY,
   };
 }
 
@@ -283,8 +275,9 @@ function handleCalendarTouchEnd(event) {
 
   monthSwipeRef.current = null;
 
-  if (Math.abs(diffX) < 60) return;
-  if (Math.abs(diffX) < Math.abs(diffY) * 1.5) return;
+  // Mesti swipe mendatar
+  if (Math.abs(diffX) < 80) return;
+  if (Math.abs(diffX) < Math.abs(diffY) * 1.3) return;
 
   const index = months.findIndex(
     (month) => month.key === selectedMonth
@@ -292,12 +285,17 @@ function handleCalendarTouchEnd(event) {
 
   if (index === -1) return;
 
+  // Swipe kiri: bulan seterusnya
   if (diffX < 0 && index < months.length - 1) {
     onMonthChange(months[index + 1].key);
-  } else if (diffX > 0 && index > 0) {
+  }
+
+  // Swipe kanan: bulan sebelumnya
+  if (diffX > 0 && index > 0) {
     onMonthChange(months[index - 1].key);
   }
 }
+
 
   return (
     <section className="mx-auto max-w-md px-1 py-1">
