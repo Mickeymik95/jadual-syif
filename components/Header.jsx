@@ -90,7 +90,7 @@ const otLebihKurang = (() => {
     {/* Kumpulan 1 */}
     <div className="flex shrink-0 items-center">
       <span dir="rtl" lang="ar" className="selawat-glow-blue px-2 text-base font-bold leading-relaxed">
-        اللَّهُمَّ صَلِّ عَلَى مُحَمَّدٍ وَعَلَى آلِ مُحَمَّدٍ
+      🎇2027🎆 سلامت تاهون بارو 🎉🤲
       </span>
       <span className="selawat-glow-blue px-2 text-xs">✦</span>
       <span dir="rtl" lang="ar" className="selawat-glow-blue px-2 text-base font-bold leading-relaxed">
@@ -102,7 +102,7 @@ const otLebihKurang = (() => {
     {/* Kumpulan 2 (Duplikat untuk sambungan tanpa putus) */}
     <div aria-hidden="true" className="flex shrink-0 items-center">
       <span dir="rtl" lang="ar" className="selawat-glow-blue px-2 text-base font-bold leading-relaxed">
-        اللَّهُمَّ صَلِّ عَلَى مُحَمَّدٍ وَعَلَى آلِ مُحَمَّدٍ
+        🎇2027🎆 سلامت تاهون بارو 🎉🤲
       </span>
       <span className="selawat-glow-blue px-2 text-xs">✦</span>
       <span dir="rtl" lang="ar" className="selawat-glow-blue px-2 text-base font-bold leading-relaxed">
