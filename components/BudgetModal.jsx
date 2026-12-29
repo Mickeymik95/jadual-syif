@@ -105,9 +105,9 @@ return (
 
 {/* HEADER */}
 <div className="mb-1 flex items-center justify-between rounded-lg border border-cyan-900/40 bg-cyan-950/30 px-2 py-2">
-  <h2 className="text-sm font-black text-cyan-300">
+  <h2 className="text-sm font-black text-cyan-400">
     💰 BAJET
-<span className="ml-2 text-cyan-400">
+<span className="text-cyan-400">
   {selectedMonthLabel || "BULAN SETERUSNYA"} 📊
 </span>
   </h2>
