@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import jadualKWSP from "../data/kwsp.json";
 import SaveSalaryPDF from "./SaveSalaryPDF";
 
@@ -17,8 +17,16 @@ export default function SalaryModal({
   months,
   selectedMonth,
 }) {
-  const [basic, setBasic] = useState("");
+  const [basic, setBasic] = useState(() => {
+  if (typeof window !== "undefined") {
+    return localStorage.getItem("basicSalary") || "";
+  }
+  return "";
+});
 
+useEffect(() => {
+  localStorage.setItem("basicSalary", basic);
+}, [basic]);
 
 if (!open) return null;
 
@@ -131,7 +139,6 @@ const gajiBersih = gajiKasar - kwsp - socso - eis - sukan ;
   }
 
   function handleClose() {
-    setBasic("");
     onClose();
   }
 

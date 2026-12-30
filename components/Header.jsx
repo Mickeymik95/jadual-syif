@@ -7,7 +7,6 @@ export default function Header({
   onOpenSalary,
   months,
   selectedMonth,
-  onMonthChange,
   monthData,
   onOpenBudget,
 }) {
