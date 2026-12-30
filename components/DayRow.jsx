@@ -116,8 +116,6 @@ const dateBoxStyle = data.bgColor;
   h-9.5
   border-b
   border-slate-800
-  px-1
-  py-0
   ${menuOpen ? "z-50" : "z-0"}
 `}
     >

@@ -114,7 +114,7 @@ const otLebihKurang = (() => {
     border
     border-slate-900
     bg-slate-900
-    p-0.5
+
   "
 >
 
@@ -280,7 +280,7 @@ const otLebihKurang = (() => {
       items-center
       gap-1
       bg-slate-900
-      py-1
+      pt-1
       "
   >
     <div className="text-[9px] font-black uppercase text-slate-200 ml-1.5  ">
