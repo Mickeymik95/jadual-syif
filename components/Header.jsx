@@ -83,35 +83,21 @@ const otLebihKurang = (() => {
 
 <div
   dir="ltr"
-  className="w-full overflow-hidden py-0.5"
+  className="w-full overflow-hidden"
 >
-  <div className="flex w-max animate-selawat-sambung hover:[animation-play-state:paused]">
-    
-    {/* Kumpulan 1 */}
-    <div className="flex shrink-0 items-center">
-      <span dir="rtl" lang="ar" className="selawat-glow-blue px-2 text-base font-bold leading-relaxed">
-      🎇2027🎆 سلامت تاهون بارو 🎉🤲
-      </span>
-      <span className="selawat-glow-blue px-2 text-xs">✦</span>
-      <span dir="rtl" lang="ar" className="selawat-glow-blue px-2 text-base font-bold leading-relaxed">
-       لَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ الْعَلِيِّ الْعَظِيمِ
-      </span>
-      <span className="selawat-glow-blue px-2 text-xs">✦</span>
-    </div>
+<div className="flex w-full flex-col items-center justify-center">
 
-    {/* Kumpulan 2 (Duplikat untuk sambungan tanpa putus) */}
-    <div aria-hidden="true" className="flex shrink-0 items-center">
-      <span dir="rtl" lang="ar" className="selawat-glow-blue px-2 text-base font-bold leading-relaxed">
-        🎇2027🎆 سلامت تاهون بارو 🎉🤲
-      </span>
-      <span className="selawat-glow-blue px-2 text-xs">✦</span>
-      <span dir="rtl" lang="ar" className="selawat-glow-blue px-2 text-base font-bold leading-relaxed">
-         لَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ الْعَلِيِّ الْعَظِيمِ   
-      </span>
-      <span className="selawat-glow-blue px-2 text-xs">✦</span>
-    </div>
+  {/* UCAPAN TAHUN BARU */}
+  <span className="selawat-glow-blue animate-pulse text-[9px] font-bold tracking-[0.2em]">
+    🎆 SELAMAT TAHUN BARU - 2027 🎇
+  </span>
 
-  </div>
+  {/* NAMA BULAN */}
+  <span className="text-yellow-300 text-base font-black tracking-wider">
+    {months[monthIndex]?.label || "BULAN"}
+  </span>
+
+</div>
 
 </div>
 
@@ -286,12 +272,6 @@ const otLebihKurang = (() => {
   </button>
 
 </div>
-
-{/* NAMA BULAN */}
-<div className="mt-1 flex h-6 w-full items-center justify-center rounded-md border border-slate-800 bg-slate-900 text-[12px] font-black uppercase tracking-wide text-cyan-300">
-  {months[monthIndex]?.label || "BULAN"}
-</div>
-
 
   <div className="
   mt-0
