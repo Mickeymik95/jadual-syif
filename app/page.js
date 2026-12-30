@@ -275,7 +275,7 @@ const budgetNextMonth =
 
   const days = useMemo(
     () => {
-      const weekdays = ["AHAD", "ISNIN", "SELASA", "RABU", "KHAMIS", "JUMAAT", "SABTU"];
+      const weekdays = ["AHD", "ISN", "SEL", "RAB", "KHA", "JUM", "SAB"];
 
       return Array.from(
         {

@@ -275,7 +275,7 @@ const otLebihKurang = (() => {
 <div
     className="
       grid
-      grid-cols-[80px_1fr_35px_35px_35px]
+      grid-cols-[60px_1fr_35px_35px_35px]
       rounded-md
       items-center
       gap-1
@@ -284,7 +284,7 @@ const otLebihKurang = (() => {
       "
   >
     <div className="text-[9px] font-black uppercase text-slate-200 ml-1.5  ">
-      TARIKH / HARI
+      TARIKH
     </div>
 
     <div className="text-[9px] font-black uppercase text-slate-200 ml-2">
