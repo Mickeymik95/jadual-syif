@@ -79,7 +79,7 @@ const otLebihKurang = (() => {
     bg-slate-900
     mb-0.5
   "
-><div className="flex flex-row items-center justify-center gap-1 p-1">
+><div className="flex flex-row items-center justify-center gap-1">
 
 <div
   dir="ltr"
@@ -93,7 +93,7 @@ const otLebihKurang = (() => {
   </span>
 
   {/* NAMA BULAN */}
-  <span className="text-yellow-300 text-base font-black tracking-wider">
+  <span className="text-cyan-400 text-base font-black tracking-wider">
     {months[monthIndex]?.label || "BULAN"}
   </span>
 
@@ -273,11 +273,6 @@ const otLebihKurang = (() => {
 
 </div>
 
-  <div className="
-  mt-0
-  mb-0
-  ">
-
 <div
     className="
       grid
@@ -307,7 +302,7 @@ const otLebihKurang = (() => {
     <div className="text-center text-[9px] font-black uppercase text-slate-200">
       +/-
     </div>
-  </div>
+ 
 
       </div>
     </div>
