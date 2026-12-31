@@ -24,18 +24,18 @@ export default function Footer() {
 >
   {/* COPYRIGHT */}
   <span
-    className="
-      min-w-0
-      truncate
-      text-[10px]
-      font-bold
-      tracking-wider
-      text-slate-400
-      whitespace-nowrap
-    "
-  >
-    © OT FORM / ROSTER AUTO COUNT
-  </span>
+  className="
+    min-w-0
+    truncate
+    text-[10px]
+    font-bold
+    tracking-wider
+    text-slate-400
+    whitespace-nowrap
+  "
+>
+  © 2026 - {new Date().getFullYear()} AUTO COUNT SYSTEM
+</span>
 
   {/* WHATSAPP CONTACT */}
   <a
