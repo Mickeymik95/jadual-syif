@@ -7,7 +7,7 @@ import {
 import { useEffect, useState } from "react";
 
 export default function DayRow({
-    day,
+  day,
   weekday,
   shift,
   extra,

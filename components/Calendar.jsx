@@ -298,7 +298,7 @@ function handleCalendarTouchEnd(event) {
 
 
   return (
-    <section className="mx-auto max-w-md px-1 py-1 pb-7.5">
+    <section className="mx-auto max-w-md px-1 pb-6.5">
       <div
   onTouchStart={handleCalendarTouchStart}
   onTouchEnd={handleCalendarTouchEnd}

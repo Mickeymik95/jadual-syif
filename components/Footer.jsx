@@ -31,7 +31,7 @@ export default function Footer({
       </div>
 
       {/* COPYRIGHT + WHATSAPP */}
-      <div className="flex h-[22px] items-center justify-between gap-2">
+      <div className="flex h-[18px] items-center justify-center gap-2">
 
         <span className="
           min-w-0
@@ -44,21 +44,6 @@ export default function Footer({
         ">
           © 2026 - {new Date().getFullYear()} AUTO COUNT SYSTEM
         </span>
-
-        <a
-          href="https://wa.me/60149236577"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="
-            text-[10px]
-            font-bold
-            tracking-wider
-            text-emerald-400
-            whitespace-nowrap
-          "
-        >
-          By - 📲 Admin 😎
-        </a>
 
       </div>
 

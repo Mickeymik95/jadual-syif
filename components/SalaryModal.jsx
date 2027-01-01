@@ -203,43 +203,23 @@ const nextMonth = months[monthIndex + 1];
     targetId="salary-pdf"
     filename={`Anggaran-Gaji-${nextMonth?.label || "Gaji"}.pdf`}
   />
-
-          <button
-            type="button"
-            onClick={handleClose}
-            className="
-              flex
-              h-9
-              w-9
-              items-center
-              justify-center
-              rounded-lg
-              border
-              border-slate-700
-              bg-slate-800
-              text-big
-              font-black
-              text-blue-300
-              hover:bg-red-900
-              hover:text-white
-            "
-          >
-            ❌
-          </button>
         </div>
 
         {/* =========================
             MAIN CONTENT
         ========================== */}
         <div
-          className="
-            flex
-            flex-1
-            flex-col
-            justify-center
-            px-1
-            py-2
-          "
+        className="
+  flex
+  flex-1
+  min-h-0
+  flex-col
+  items-stretch
+  justify-start
+  px-1
+  py-1
+  gap-1
+"
         >
           {/* =========================
               BASIC
@@ -330,7 +310,7 @@ const nextMonth = months[monthIndex + 1];
     backgroundColor: "#0f172a",
     color: "#ffffff",
   }}
-  className="w-full p-3"
+  className="w-full overflow-y-auto p-1"
 >
           {/* =========================
               PECAHAN GAJI GAJI MASUK
@@ -454,168 +434,54 @@ const nextMonth = months[monthIndex + 1];
 
      
 
-            {/* =====================
-                OT NORMAL
-            ====================== */}
-            <div
-              className="
-                mb-1.5
-                rounded-lg
-                border
-                border-slate-800
-                bg-slate-900
-                px-3
-                py-2
-              "
-            >
-              <div
-                className="
-                  flex
-                  items-center
-                  justify-between
-                "
-              >
-                <span
-                  className="
-                    text-[10px]
-                    font-black
-                    uppercase
-                    text-yellow-400
-                  "
-                >
-                  OT NORMAL (1.5)
-                </span>
+          <div className="mb-1 rounded-xl border border-slate-800 bg-slate-900 px-3 py-1.5">
 
-                <span
-                  className="
-                    text-[11px]
-                    font-black
-                    text-white-300
-                  "
-                >
-                  {money(otNormal)}
-                </span>
-              </div>
+  {/* OT NORMAL */}
+  <div className="mb-1 border-b border-slate-800 pb-1">
+    <div className="flex items-center justify-between">
+      <span className="text-[9px] font-black uppercase text-yellow-400">
+        OT NORMAL (1.5)
+      </span>
+      <span className="text-[10px] font-black text-white">
+        {money(otNormal)}
+      </span>
+    </div>
+    <div className="text-[10px] font-bold text-slate-300">
+      Rate {money(rateOtNormal)} × {Math.min(jumlahOtNormal, 104)} JAM
+    </div>
+  </div>
 
-              <div
-                className="
-                  mt-0.5
-                  text-[11px]
-                  font-bold
-                  text-white-300
-                "
-              >
-                Rate {money(rateOtNormal)} × {Math.min(jumlahOtNormal, 104)} JAM
-              </div>
-            </div>
+  {/* KERJA PH */}
+  <div className="mb-1 border-b border-slate-800 pb-1">
+    <div className="flex items-center justify-between">
+      <span className="text-[9px] font-black uppercase text-yellow-400">
+        KERJA PH (2.0)
+      </span>
+      <span className="text-[10px] font-black text-white">
+        {money(kerjaPh)}
+      </span>
+    </div>
+    <div className="text-[10px] font-bold text-slate-300">
+      Rate {money(rateKerjaPh)} × {jumlahHariPh} HARI
+    </div>
+  </div>
 
-            {/* =====================
-                KERJA PH
-            ====================== */}
-            <div
-              className="
-                mb-1.5
-                rounded-lg
-                border
-                border-slate-800
-                bg-slate-900
-                px-3
-                py-2
-              "
-            >
-              <div
-                className="
-                  flex
-                  items-center
-                  justify-between
-                "
-              >
-                <span
-                  className="
-                    text-[10px]
-                    font-black
-                    uppercase
-                    text-yellow-400
-                  "
-                >
-                  KERJA PH (2.0)
-                </span>
+  {/* OT PH */}
+  <div>
+    <div className="flex items-center justify-between">
+      <span className="text-[9px] font-black uppercase text-yellow-400">
+        OT PH (3.0)
+      </span>
+      <span className="text-[10px] font-black text-white">
+        {money(otPh)}
+      </span>
+    </div>
+    <div className="text-[10px] font-bold text-slate-300">
+      Rate {money(rateOtPh)} × {jumlahOtPh} JAM
+    </div>
+  </div>
 
-                <span
-                  className="
-                    text-[11px]
-                    font-black
-                    text-white-300
-                  "
-                >
-                  {money(kerjaPh)}
-                </span>
-              </div>
-
-              <div
-                className="
-                  mt-0.5
-                  text-[11px]
-                  font-bold
-                  text-white-300
-                "
-              >
-                Rate {money(rateKerjaPh)} × {jumlahHariPh} HARI
-              </div>
-            </div>
-
-            {/* =====================
-                OT PH
-            ====================== */}
-            <div
-              className="
-                rounded-lg
-                border-slate-800
-                bg-slate-900
-                px-3
-                py-2
-              "
-            >
-              <div
-                className="
-                  flex
-                  items-center
-                  justify-between
-                "
-              >
-                <span
-                  className="
-                    text-[10px]
-                    font-black
-                    uppercase
-                    text-yellow-400
-                  "
-                >
-                  OT PH (3.0)
-                </span>
-
-                <span
-                  className="
-                    text-[11px]
-                    font-black
-                    text-white
-                  "
-                >
-                  {money(otPh)}
-                </span>
-              </div>
-
-              <div
-                className="
-                  mt-0.5
-                  text-[11px]
-                  font-bold
-                  text-white-300
-                "
-              >
-                Rate {money(rateOtPh)} × {jumlahOtPh} JAM
-              </div>
-            </div>
+</div>
 
             {/* =========================
     GAJI KASAR
@@ -700,16 +566,35 @@ const nextMonth = months[monthIndex + 1];
 
   <div className="text-xl font-black leading-tight text-white">
     {money(gajiBersih)}
+    <button
+  type="button"
+  onClick={handleClose}
+  className="
+    mt-3
+    w-full
+    rounded-xl
+    border border-red-500/50
+    bg-red-950
+    py-3
+    text-sm
+    font-black
+    tracking-widest
+    text-blue-200
+    shadow-lg
+    hover:bg-red-900
+    hover:text-white
+  "
+>
+  TUTUP
+</button>
   </div>
   <div className="text-[10px] font-black uppercase tracking-wider text-slate-400">
   </div>
 </div>
 
 
-          </div>
 </div>
-
-
+</div>
         </div>
       </div>
     </div>
