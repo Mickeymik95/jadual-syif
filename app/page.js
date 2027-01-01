@@ -518,10 +518,7 @@ function saveOtSambung(field, value) {
       "
     >
       <Header
-        summary={summary}
-        onOpenSalary={() => setSalaryModalOpen(true)}
-            onOpenBudget={() => setShowBudget(true)}
-        
+        summary={summary}  
         months={monthOptions}
         selectedMonth={selectedMonth}
           monthData={monthData}
@@ -576,7 +573,10 @@ function saveOtSambung(field, value) {
   selectedMonthLabel={budgetNextMonth?.label}
 />
 
-      <Footer />
+      <Footer
+         onOpenSalary={() => setSalaryModalOpen(true)}
+            onOpenBudget={() => setShowBudget(true)}
+      />
     </main>
   );
 }

@@ -1,14 +1,14 @@
 
 
 export const SHIFT_OPTIONS = [
-  { value: "DS", label: "PAGI / 0700 - 1500" },
-  { value: "OD DS", label: "OD PAGI / 0630 - 1900" },
-  { value: "NS", label: "MALAM / 1900 - 0300" },
-  { value: "OD NS", label: "OD MALAM / 1830 - 0700" },
+  { value: "DS", label: "PAGI" },
+  { value: "OD DS", label: "OFF DAY PAGI" },
+  { value: "NS", label: "MALAM" },
+  { value: "OD NS", label: "OFF DAY MALAM" },
   { value: "OFF", label: "OFF" },
   { value: "REST", label: "REST" },
-  { value: "PH DS", label: "PH PAGI / 0700 - 1500" },
-  { value: "PH NS", label: "PH MALAM / 1900 - 0300" },
+  { value: "PH DS", label: "PH PAGI" },
+  { value: "PH NS", label: "PH MALAM" },
   { value: "CUTI/AL", label: "CUTI / AL / ML / EL" },
   { value: "MC", label: "MC" },
 ];
@@ -96,4 +96,31 @@ export function getShiftData(shift) {
     color: "text-slate",
     bgColor: "bg-slate-950 border-slate-950 text-slate",
   };
+}
+
+// =========================================
+// KIRA OT SETIAP SYIF
+// =========================================
+
+export function getShiftOt(shift, normalOtPerDay = "") {
+  const data = getShiftData(shift);
+
+  const input = String(normalOtPerDay).trim();
+
+  // PH kekal menggunakan OT asal
+  if (data.type === "PH") {
+    return Number(data.ot) || 0;
+  }
+
+  // Syif Normal menggunakan input baharu
+  if (data.type === "NORMAL" && input !== "") {
+    const hours = Number(input.replace(",", "."));
+
+    if (Number.isFinite(hours) && hours >= 0) {
+      return hours;
+    }
+  }
+
+  // Jika input kosong, gunakan OT asal
+  return Number(data.ot) || 0;
 }
