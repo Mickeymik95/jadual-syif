@@ -62,8 +62,7 @@ const otLebihKurang = (() => {
         sticky
         top-0
         z-100
-        border
-        border-slate-900
+        border-slate-800
         bg-slate-950
         px-1
       "
@@ -80,7 +79,7 @@ const otLebihKurang = (() => {
 
 <div dir="ltr" className="w-full overflow-hidden">
 
-  <div className="flex w-full flex-col items-center border-slate-800bg-slate-950">
+  <div className="flex w-full flex-col items-center border-slate-800 bg-slate-950">
 
     {/* BULAN + TETAPAN */}
     <div className="mt-1 flex w-full items-center justify-center text-cyan-400">
