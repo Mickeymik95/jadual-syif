@@ -275,8 +275,7 @@ const nextMonth = months[monthIndex + 1];
                 step="0.01"
                 value={basic}
                 onChange={handleBasicChange}
-                placeholder="Masukkan Basic"
-                autoFocus
+                placeholder="Masukkan Basic Disini"
                 className="
                   block
                   h-11
