@@ -100,27 +100,26 @@ const gajiKasar =
 
     const gajikwsp =
     basicValue +
-    elaunSyif +
-    elaunLain +
-    elaunDobi +
-    otNormal +
-    kerjaPh +
-    otPh;
+    elaunSyif;
   
 const socso = gajiKasar * 1.25 / 100;
 const eis = gajiKasar * 0.20 / 100;
 const sukan = 2;
 
 // Cari julat gaji dalam JSON
-const rekodKWSP = jadualKWSP.jadual.find(item =>
-    gajikwsp >= item.gaji_min &&
-    gajikwsp <= item.gaji_maks
-);
+const rekodKWSP = jadualKWSP.jadual.find((item) => {
+  return (
+    gajikwsp >= Number(item.gaji_min) &&
+    gajikwsp <= Number(item.gaji_maks)
+  );
+});
 
-// Ambil caruman pekerja
-const kwsp = rekodKWSP
-    ? rekodKWSP.caruman_pekerja
-    : 0;
+const kwsp = rekodKWSP?.caruman_pekerja ?? 0;
+
+console.log("GAJI KWSP:", gajikwsp);
+console.log("DATA KWSP:", jadualKWSP.jadual?.length);
+console.log("REKOD KWSP:", rekodKWSP);
+console.log("POTONGAN KWSP:", kwsp);
 
 // Tolak caruman daripada gaji
 const gajiBersih = gajiKasar - kwsp - socso - eis - sukan;
