@@ -74,7 +74,7 @@ export default function SaveSalaryPDF({
       onClick={handleSavePDF}
       className="
   rounded-lg
-  border border-slate-900
+  border border-slate-400
   bg-blue-800
   px-1 py-2
   text-xs font-black text-white
