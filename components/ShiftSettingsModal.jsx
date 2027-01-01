@@ -205,8 +205,8 @@ export default function ShiftSettingsModal({
     mt-3
     w-full
     rounded-md
-    border border-red-500
-    bg-red-600
+    border border-red-900
+    bg-red-900/50
     px-3 py-2
     text-sm
     font-black
