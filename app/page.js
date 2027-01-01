@@ -6,11 +6,10 @@ import Header from "../components/Header";
 import Calendar from "../components/Calendar";
 import OtModal from "../components/OtModal";
 import SalaryModal from "../components/SalaryModal";
-import { getShiftData } from "../data/shifts";
+import { getShiftData, getShiftOt } from "../data/shifts";
 import Footer from "@/components/Footer";
 export const dynamic = "force-dynamic";
 import BudgetModal from "../components/BudgetModal";
-console.log("BudgetModal:", BudgetModal);
 const STORAGE_KEY = "jadual-syif-data-v4";
 
 const MONTHS = [
@@ -148,6 +147,16 @@ const budgetNextMonth =
   // =========================================
 
   const [salaryModalOpen, setSalaryModalOpen] = useState(false);
+  const [normalOtPerDay, setNormalOtPerDay] = useState(() => {
+  if (typeof window !== "undefined") {
+    return localStorage.getItem("normalOtPerDay") ?? "";
+  }
+  return "";
+});
+
+useEffect(() => {
+  localStorage.setItem("normalOtPerDay", normalOtPerDay);
+}, [normalOtPerDay]);
 
   // =========================================
   // LOAD LOCAL STORAGE
@@ -348,7 +357,7 @@ const budgetNextMonth =
       // OT ASAS
       // ==============================
 
-      const baseOt = Number(data.ot) || 0;
+      const baseOt = getShiftOt(shift, normalOtPerDay);
 
       if (data.type === "PH") {
         otPh += baseOt;
@@ -405,7 +414,7 @@ const budgetNextMonth =
 
       elaun: Number(elaun.toFixed(2)),
     };
-  }, [shifts, otSambung]);
+  }, [shifts, otSambung, normalOtPerDay]);
 
   // =========================================
   // TUKAR SYIF
@@ -529,6 +538,7 @@ function saveOtSambung(field, value) {
   days={days}
   shifts={shifts}
   otSambung={otSambung}
+  normalOtPerDay={normalOtPerDay}
   onShiftChange={handleShiftChange}
   onOpenOt={openOtModal}
   months={monthOptions}
@@ -558,14 +568,16 @@ function saveOtSambung(field, value) {
       {/* =====================================
           MODAL KIRA GAJI
       ===================================== */}
+     <SalaryModal
+  open={salaryModalOpen}
+  onClose={() => setSalaryModalOpen(false)}
+  summary={summary}
+  months={monthOptions}
+  selectedMonth={selectedMonth}
+  normalOtPerDay={normalOtPerDay}
+  onNormalOtPerDayChange={setNormalOtPerDay}
+/>
 
-      <SalaryModal
-        open={salaryModalOpen}
-        onClose={() => setSalaryModalOpen(false)}
-        summary={summary}
-        months={monthOptions}
-        selectedMonth={selectedMonth}
-      />
 <BudgetModal
  open={showBudget}
   onClose={() => setShowBudget(false)}
