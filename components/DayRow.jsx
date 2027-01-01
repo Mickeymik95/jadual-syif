@@ -384,7 +384,7 @@ rounded-lg
 
         {shiftAllowance > 0 ? (
   <span className="text-[10px] font-black text-slate-300">
-    RM {shiftAllowance.toFixed(2)}
+    RM {shiftAllowance}
   </span>
 ) : (
   <span className="text-[10px] text-slate-300">—</span>

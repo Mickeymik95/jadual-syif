@@ -80,10 +80,10 @@ const otLebihKurang = (() => {
 
 <div dir="ltr" className="w-full overflow-hidden">
 
-  <div className="flex w-full flex-col items-center">
+  <div className="flex w-full flex-col items-center border-slate-800bg-slate-950">
 
     {/* BULAN + TETAPAN */}
-    <div className="mt-1 flex w-full items-center justify-center bg-slate-950 px-1 py-0.5 text-center text-[10px] font-black tracking-wider text-cyan-400">
+    <div className="mt-1 flex w-full items-center justify-center text-cyan-400">
 
       {/* NAMA BULAN - KIRI */}
       <span className="text-cyan-500 text-base font-black tracking-wider">
