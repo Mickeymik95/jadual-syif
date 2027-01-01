@@ -19,9 +19,31 @@ export default function DayRow({
   isDragSelected,
   isDragging,
   suppressClickRef,
+  shiftSettings,
 }) {
   const data = getShiftData(shift);
 
+// OT MENGIKUT TETAPAN SYIF
+const rawShiftOt = String(
+  shiftSettings?.shifts?.[shift]?.ot ?? ""
+).trim();
+
+const shiftOt = rawShiftOt === ""
+  ? 0
+  : Number(rawShiftOt.replace(",", ".")) || 0;
+
+// ELAUN MENGIKUT TETAPAN
+const isMorning = ["DS", "OD DS", "PH DS"].includes(shift);
+const isNight = ["NS", "OD NS", "PH NS"].includes(shift);
+
+const rawAllowance = isMorning
+  ? shiftSettings?.allowances?.pagi
+  : isNight
+    ? shiftSettings?.allowances?.malam
+    : 0;
+
+const shiftAllowance =
+  Number(String(rawAllowance ?? "").replace(",", ".")) || 0;
   const [menuOpen, setMenuOpen] = useState(false);
 
   useEffect(() => {
@@ -67,9 +89,7 @@ const displayShift = currentShiftLabel?.label || "PILIH SYIF";
       ? 0
       : numericExtraHours;
 
-  const totalOt =
-    (Number(data.ot) || 0) +
-    validExtraHours;
+const totalOt = shiftOt + validExtraHours;
 
 
   // =========================================
@@ -362,29 +382,13 @@ rounded-lg
         "
       >
 
-        {data.elaun > 0 ? (
-
-          <span
-  className={`
-    text-[10px]
-    font-black
-    text-slate-300
-  `}
->
-  RM {data.elaun}
-</span>
-        ) : (
-
-          <span
-            className="
-              text-[10px]
-              text-slate-300
-            "
-          >
-            —
-          </span>
-
-        )}
+        {shiftAllowance > 0 ? (
+  <span className="text-[10px] font-black text-slate-300">
+    RM {shiftAllowance.toFixed(2)}
+  </span>
+) : (
+  <span className="text-[10px] text-slate-300">—</span>
+)}
 
       </div>
 

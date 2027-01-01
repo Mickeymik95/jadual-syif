@@ -7,8 +7,8 @@ export default function Header({
   months,
   selectedMonth,
   monthData,
+  onOpenShiftSettings,
 }) {
-
 const monthIndex = months.findIndex(
   (month) => month.key === selectedMonth
 );
@@ -78,26 +78,23 @@ const otLebihKurang = (() => {
   "
 ><div className="flex flex-row items-center justify-center gap-1">
 
-<div
-  dir="ltr"
-  className="w-full overflow-hidden"
->
-<div className="flex w-full flex-col items-center justify-center">
+<div dir="ltr" className="w-full overflow-hidden">
 
-  {/* UCAPAN TAHUN BARU */}
-  <span className="selawat-glow-blue animate-pulse text-[9px] font-bold tracking-[0.2em]">
-    🎆 SELAMAT TAHUN BARU - 2027 🎇
-  </span>
+  <div className="flex w-full flex-col items-center">
 
-  {/* NAMA BULAN */}
-  <span className="text-cyan-400 text-base font-black tracking-wider">
-    {months[monthIndex]?.label || "BULAN"}
-  </span>
+    {/* BULAN + TETAPAN */}
+    <div className="mt-1 flex w-full items-center justify-center bg-slate-950 px-1 py-0.5 text-center text-[10px] font-black tracking-wider text-cyan-400">
 
-</div>
+      {/* NAMA BULAN - KIRI */}
+      <span className="text-cyan-500 text-base font-black tracking-wider">
+        {months[monthIndex]?.label || "BULAN"}
+      </span>
+
+    </div>
+
+  </div>
 
 </div>
-
 
 </div>
 </div>

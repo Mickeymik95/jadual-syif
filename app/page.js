@@ -10,7 +10,30 @@ import { getShiftData, getShiftOt } from "../data/shifts";
 import Footer from "@/components/Footer";
 export const dynamic = "force-dynamic";
 import BudgetModal from "../components/BudgetModal";
+import ShiftSettingsModal from "../components/ShiftSettingsModal";
 const STORAGE_KEY = "jadual-syif-data-v4";
+
+const SHIFT_SETTINGS_KEY = "jadual-syif-settings-v1";
+
+const DEFAULT_SHIFT_SETTINGS = {
+  basic: "0",
+
+  shifts: {
+    DS: { ot: "" },
+    "OD DS": { ot: "" },
+    NS: { ot: "" },
+    "OD NS": { ot: "" },
+    "PH DS": { ot: "" },
+    "PH NS": { ot: "" },
+  },
+
+  allowances: {
+    pagi: "15",
+    malam: "20",
+    lain: "",
+    dobi: "",
+  },
+};
 
 const MONTHS = [
   "JANUARI",
@@ -118,6 +141,12 @@ const budgetNextMonth =
 
   const [loaded, setLoaded] = useState(false);
 
+  const [shiftSettings, setShiftSettings] =
+  useState(DEFAULT_SHIFT_SETTINGS);
+
+const [shiftSettingsOpen, setShiftSettingsOpen] =
+  useState(false);
+
   // =========================================
   // DATA BULAN SEMASA
   // =========================================
@@ -155,80 +184,108 @@ const budgetNextMonth =
 });
 
 useEffect(() => {
-  localStorage.setItem("normalOtPerDay", normalOtPerDay);
-}, [normalOtPerDay]);
+  try {
+    // ==============================
+    // LOAD DATA JADUAL SYIF
+    // ==============================
 
-  // =========================================
-  // LOAD LOCAL STORAGE
-  // =========================================
+    const saved =
+      localStorage.getItem(STORAGE_KEY) ||
+      localStorage.getItem("jadual-syif-data-v3");
 
-  useEffect(() => {
-    try {
-      const saved =
-        localStorage.getItem(STORAGE_KEY) ||
-        localStorage.getItem("jadual-syif-data-v3");
+    if (saved) {
+      const parsed = JSON.parse(saved);
 
-      if (saved) {
-        const parsed = JSON.parse(saved);
+      // LOAD BULAN TERAKHIR DIPILIH
+      if (
+        parsed?.selectedMonth !== undefined &&
+        parsed?.selectedMonth !== null
+      ) {
+        const savedKey = String(parsed.selectedMonth);
+        const savedDetails = parseMonthKey(savedKey);
 
-        // ==============================
-        // LOAD BULAN TERAKHIR DIPILIH
-        // ==============================
+        if (savedDetails) {
+          queueMicrotask(() => setSelectedMonth(savedKey));
+        } else {
+          const oldMonth = Number(savedKey);
 
-        if (
-          parsed?.selectedMonth !== undefined &&
-          parsed?.selectedMonth !== null
-        ) {
-          const savedKey = String(parsed.selectedMonth);
-          const savedDetails = parseMonthKey(savedKey);
+          if (oldMonth >= 0 && oldMonth <= 11) {
+            const now = new Date();
 
-          if (savedDetails) {
-            queueMicrotask(() => setSelectedMonth(savedKey));
+            queueMicrotask(() =>
+              setSelectedMonth(
+                toMonthKey(new Date(now.getFullYear(), oldMonth, 1))
+              )
+            );
+          }
+        }
+      }
+
+      // LOAD DATA 13 BULAN
+      if (parsed?.months) {
+        const emptyMonths = createEmptyMonths(
+          createMonthOptions(new Date())
+        );
+
+        Object.keys(parsed.months).forEach((month) => {
+          const monthDetails = parseMonthKey(month);
+
+          if (monthDetails) {
+            emptyMonths[month] = parsed.months[month];
           } else {
-            const oldMonth = Number(savedKey);
+            const oldMonth = Number(month);
 
             if (oldMonth >= 0 && oldMonth <= 11) {
               const now = new Date();
-              queueMicrotask(() => setSelectedMonth(toMonthKey(new Date(now.getFullYear(), oldMonth, 1))));
+
+              const migratedKey = toMonthKey(
+                new Date(now.getFullYear(), oldMonth, 1)
+              );
+
+              emptyMonths[migratedKey] = parsed.months[month];
             }
           }
-        }
+        });
 
-        // ==============================
-        // LOAD DATA 13 BULAN
-        // ==============================
-
-        if (parsed?.months) {
-          const emptyMonths = createEmptyMonths(createMonthOptions(new Date()));
-
-          Object.keys(parsed.months).forEach((month) => {
-            const monthDetails = parseMonthKey(month);
-
-            if (monthDetails) {
-              emptyMonths[month] = parsed.months[month];
-            } else {
-              const oldMonth = Number(month);
-
-              if (oldMonth >= 0 && oldMonth <= 11) {
-                const now = new Date();
-                const migratedKey = toMonthKey(
-                  new Date(now.getFullYear(), oldMonth, 1)
-                );
-
-                emptyMonths[migratedKey] = parsed.months[month];
-              }
-            }
-          });
-
-          queueMicrotask(() => setMonthData(emptyMonths));
-        }
+        queueMicrotask(() => setMonthData(emptyMonths));
       }
-    } catch (error) {
-      console.error("Gagal membaca LocalStorage:", error);
     }
 
-    queueMicrotask(() => setLoaded(true));
-  }, []);
+    // ==============================
+    // LOAD TETAPAN SYIF
+    // ==============================
+
+    const savedSettings = localStorage.getItem(
+      SHIFT_SETTINGS_KEY
+    );
+
+    if (savedSettings) {
+      const parsedSettings = JSON.parse(savedSettings);
+
+      setShiftSettings({
+        ...DEFAULT_SHIFT_SETTINGS,
+        ...parsedSettings,
+
+        shifts: {
+          ...DEFAULT_SHIFT_SETTINGS.shifts,
+          ...parsedSettings.shifts,
+        },
+
+        allowances: {
+          ...DEFAULT_SHIFT_SETTINGS.allowances,
+          ...parsedSettings.allowances,
+        },
+      });
+    }
+
+  } catch (error) {
+    console.error("Gagal membaca LocalStorage:", error);
+  }
+
+  queueMicrotask(() => setLoaded(true));
+
+}, []);
+
 
   // =========================================
   // SAVE LOCAL STORAGE
@@ -251,6 +308,16 @@ useEffect(() => {
       console.error("Gagal menyimpan LocalStorage:", error);
     }
   }, [monthData, selectedMonth, loaded]);
+
+  useEffect(() => {
+  if (!loaded) return;
+
+  localStorage.setItem(
+    SHIFT_SETTINGS_KEY,
+    JSON.stringify(shiftSettings)
+  );
+
+}, [shiftSettings, loaded]);
 
   // =========================================
   // TUKAR BULAN
@@ -315,106 +382,94 @@ useEffect(() => {
   // KIRAAN
   // =========================================
 
-  const summary = useMemo(() => {
-    let normalDays = 0;
 
-    let phDays = 0;
+const summary = useMemo(() => {
+  let normalDays = 0;
+  let phDays = 0;
+  let otNormal = 0;
+  let otPh = 0;
+  let elaun = 0;
 
-    let otNormal = 0;
+  Object.entries(shifts).forEach(([day, shift]) => {
+    if (!shift) return;
 
-    let otPh = 0;
+    const data = getShiftData(shift);
 
-    let elaun = 0;
+    if (data.type === "NORMAL") normalDays++;
+    if (data.type === "PH") phDays++;
 
-    Object.entries(shifts).forEach(([day, shift]) => {
-      if (!shift) return;
+    // ELAUN SYIF BERDASARKAN TETAPAN
+    const isMorning = ["DS", "OD DS", "PH DS"].includes(shift);
+    const isNight = ["NS", "OD NS", "PH NS"].includes(shift);
 
-      const data = getShiftData(shift);
+    if (isMorning) {
+      elaun += Number(
+        String(shiftSettings.allowances.pagi).replace(",", ".")
+      ) || 0;
+    }
 
-      // ==============================
-      // HARI NORMAL
-      // ==============================
+    if (isNight) {
+      elaun += Number(
+        String(shiftSettings.allowances.malam).replace(",", ".")
+      ) || 0;
+    }
 
-      if (data.type === "NORMAL") {
-        normalDays++;
-      }
+    // OT ASAS MENGIKUT SETIAP SYIF
+  const rawOt = String(
+  shiftSettings.shifts[shift]?.ot ?? ""
+).trim();
 
-      // ==============================
-      // HARI PH
-      // ==============================
+const baseOt = rawOt === ""
+  ? 0
+  : Number(rawOt.replace(",", ".")) || 0;
 
-      if (data.type === "PH") {
-        phDays++;
-      }
+    if (data.type === "PH") {
+      otPh += baseOt;
+    } else if (data.type === "NORMAL") {
+      otNormal += baseOt;
+    }
 
-      // ==============================
-      // ELAUN
-      // ==============================
+    // OT SAMBUNG
+    const extra = otSambung[day];
+    if (!extra) return;
 
-      elaun += Number(data.elaun) || 0;
+    const rawHours = String(extra.hours ?? "").trim();
+    if (!rawHours) return;
 
-      // ==============================
-      // OT ASAS
-      // ==============================
+    const numericHours = Number(
+      rawHours.replace(",", ".").replace(/[jJ]/g, "").trim()
+    );
 
-      const baseOt = getShiftOt(shift, normalOtPerDay);
+    if (!Number.isFinite(numericHours)) return;
 
-      if (data.type === "PH") {
-        otPh += baseOt;
-      } else {
-        otNormal += baseOt;
-      }
+    const extraType = String(extra.type ?? "").trim().toUpperCase();
 
-      // ==============================
-      // OT SAMBUNG
-      // ==============================
+    if (data.type === "PH" || extraType.includes("PH")) {
+      otPh += numericHours;
+    } else {
+      otNormal += numericHours;
+    }
+  });
 
-      const extra = otSambung[day];
+  return {
+    normalDays,
+    phDays,
+    otNormal: Number(otNormal.toFixed(1)),
+    otPh: Number(otPh.toFixed(1)),
+    elaun: Number(elaun.toFixed(2)),
+    elaunLain:
+  Number(
+    String(shiftSettings.allowances.lain).replace(",", ".")
+  ) || 0,
 
-      if (!extra) return;
+elaunDobi:
+  Number(
+    String(shiftSettings.allowances.dobi).replace(",", ".")
+  ) || 0,
+  };
+  
+}, [shifts, otSambung, shiftSettings]);
 
-      const rawHours = String(extra.hours ?? "").trim();
-
-      if (rawHours === "") {
-        return;
-      }
-
-      const numericHours = Number(
-        rawHours
-          .replace(",", ".")
-          .replace(/[jJ]/g, "")
-          .trim()
-      );
-
-      if (Number.isNaN(numericHours)) {
-        return;
-      }
-
-      const extraType = String(extra.type ?? "").trim().toUpperCase();
-
-      const isPhDay = data.type === "PH";
-
-      const isPhExtra = extraType.includes("PH");
-
-      if (isPhDay || isPhExtra) {
-        otPh += numericHours;
-      } else {
-        otNormal += numericHours;
-      }
-    });
-
-    return {
-      normalDays,
-
-      phDays,
-
-      otNormal: Number(otNormal.toFixed(1)),
-
-      otPh: Number(otPh.toFixed(1)),
-
-      elaun: Number(elaun.toFixed(2)),
-    };
-  }, [shifts, otSambung, normalOtPerDay]);
 
   // =========================================
   // TUKAR SYIF
@@ -532,11 +587,13 @@ function saveOtSambung(field, value) {
         selectedMonth={selectedMonth}
           monthData={monthData}
           onMonthChange={handleMonthChange}
+          onOpenShiftSettings={() => setShiftSettingsOpen(true)}
       />
 <Calendar
   selectedMonthDetails={selectedMonthDetails}
   days={days}
   shifts={shifts}
+  shiftSettings={shiftSettings}
   otSambung={otSambung}
   normalOtPerDay={normalOtPerDay}
   onShiftChange={handleShiftChange}
@@ -572,10 +629,9 @@ function saveOtSambung(field, value) {
   open={salaryModalOpen}
   onClose={() => setSalaryModalOpen(false)}
   summary={summary}
+  basic={shiftSettings.basic}
   months={monthOptions}
   selectedMonth={selectedMonth}
-  normalOtPerDay={normalOtPerDay}
-  onNormalOtPerDayChange={setNormalOtPerDay}
 />
 
 <BudgetModal
@@ -585,9 +641,17 @@ function saveOtSambung(field, value) {
   selectedMonthLabel={budgetNextMonth?.label}
 />
 
+<ShiftSettingsModal
+  open={shiftSettingsOpen}
+  onClose={() => setShiftSettingsOpen(false)}
+  settings={shiftSettings}
+  onChange={setShiftSettings}
+/>
+
       <Footer
          onOpenSalary={() => setSalaryModalOpen(true)}
             onOpenBudget={() => setShowBudget(true)}
+            onOpenShiftSettings={() => setShiftSettingsOpen(true)}
       />
     </main>
   );

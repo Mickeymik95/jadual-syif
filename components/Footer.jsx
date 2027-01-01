@@ -1,11 +1,12 @@
 
 "use client";
 
-import HeaderActions from "../components/HeaderActions";
+import HeaderActions from "./HeaderAction";
 
 export default function Footer({
   onOpenBudget,
   onOpenSalary,
+  onOpenShiftSettings,
 }) {
   return (
     <footer
@@ -22,13 +23,14 @@ export default function Footer({
       "
     >
 
-      {/* BUTANG BAJET DAN GAJI */}
-      <div className="mb-1">
-        <HeaderActions
-          onOpenBudget={onOpenBudget}
-          onOpenSalary={onOpenSalary}
-        />
-      </div>
+     {/* BUTANG BAJET, GAJI DAN TETAPAN */}
+<div className="mb-1">
+  <HeaderActions
+    onOpenBudget={onOpenBudget}
+    onOpenSalary={onOpenSalary}
+    onOpenShiftSettings={onOpenShiftSettings}
+  />
+</div>
 
       {/* COPYRIGHT + WHATSAPP */}
       <div className="flex h-[18px] items-center justify-center gap-2">

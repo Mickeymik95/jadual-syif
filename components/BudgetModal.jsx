@@ -104,7 +104,7 @@ return (
 
 
 {/* HEADER */}
-<div className="mb-1 flex items-center justify-between rounded-lg border border-cyan-900/40 bg-cyan-950/30 px-2 py-2">
+<div className="mb-1 flex items-center justify-center rounded-lg border border-cyan-900/40 bg-cyan-950/30 px-2 py-2">
   <h2 className="text-sm font-black text-cyan-400">
     💰 BAJET
 <span className="ml-1 text-cyan-400">
@@ -112,13 +112,6 @@ return (
 </span>
   </h2>
 
-  <button
-    type="button"
-    onClick={onClose}
-    className="rounded-md bg-slate-800 px-3 py-1 text-xs text-slate-300 active:bg-slate-700"
-  >
-    ❌
-  </button>
 </div>
 
 
@@ -314,7 +307,21 @@ return (
   <button
     type="button"
     onClick={onClose}
-    className="w-full rounded-md border border-slate-700 bg-slate-800 p-2.5 text-xs font-bold text-red-400 active:bg-slate-700"
+    className="
+    mt-3
+    w-full
+    rounded-xl
+    border border-red-500/50
+    bg-red-950
+    py-3
+    text-sm
+    font-black
+    tracking-widest
+    text-blue-200
+    shadow-lg
+    hover:bg-red-900
+    hover:text-white
+  "
   >
     TUTUP
   </button>

@@ -9,6 +9,8 @@ export default function Calendar({
   days,
   shifts,
   otSambung,
+  normalOtPerDay,
+  shiftSettings,
   onShiftChange,
   onOpenOt,
   months,
@@ -326,6 +328,7 @@ function handleCalendarTouchEnd(event) {
               isDragSelected={dragDays.includes(item.day)}
               isDragging={isDragging}
               suppressClickRef={suppressClickRef}
+              shiftSettings={shiftSettings}
             />
           );
         })}
