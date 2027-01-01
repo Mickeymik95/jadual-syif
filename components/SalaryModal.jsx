@@ -226,7 +226,7 @@ const nextMonth = months[monthIndex + 1];
     backgroundColor: "#0f172a",
     color: "#ffffff",
   }}
-  className="w-full overflow-y-auto p-3"
+  className="w-full overflow-hidden p-3"
 >
        {/* =========================
     PECAHAN GAJI MASUK
@@ -399,17 +399,25 @@ const nextMonth = months[monthIndex + 1];
     GAJI BERSIH
 ========================== */}
 <div className="mt-1.5 rounded-lg  px-3 py-1 text-center">
-  <div className="text-[10px] font-black uppercase tracking-wider text-green-400">
+  <div className="text-[10px] font-black uppercase tracking-wider  text-green-400">
   ANGGARAN GAJI BERSIH {nextMonth?.label}
   </div>
 
   <div className="text-xl font-black leading-tight text-white">
     {money(gajiBersih)}
-    <button
+ 
+  </div>
+  <div className="text-[10px] font-black uppercase tracking-wider text-slate-400">
+  </div>
+</div>
+
+
+</div>
+</div>
+   <button
   type="button"
   onClick={handleClose}
   className="
-    mt-3
     w-full
     rounded-xl
     border border-red-500/50
@@ -426,14 +434,6 @@ const nextMonth = months[monthIndex + 1];
 >
   TUTUP
 </button>
-  </div>
-  <div className="text-[10px] font-black uppercase tracking-wider text-slate-400">
-  </div>
-</div>
-
-
-</div>
-</div>
         </div>
       </div>
     </div>
