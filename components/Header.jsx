@@ -251,7 +251,7 @@ const otLebihKurang = (() => {
       items-center
       gap-1
       bg-slate-900
-      pt-1
+      py-1
       "
   >
     <div className="text-[9px] font-black uppercase text-slate-200 ml-1.5  ">
@@ -262,11 +262,11 @@ const otLebihKurang = (() => {
       SYIF / MASA KERJA
     </div>
 
-    <div className="text-center text-[9px] font-black uppercase text-slate-200">
+    <div className="text-center text-[9px] ml-2 font-black uppercase text-slate-200">
       OT
     </div>
 
-    <div className="text-center text-[9px] font-black uppercase text-slate-200">
+    <div className="text-center text-[9px] ml-.5 font-black uppercase text-slate-200">
       ELAUN
     </div>
     <div className="text-center text-[9px] font-black uppercase text-slate-200">
