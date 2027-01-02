@@ -257,19 +257,19 @@ const nextMonth = months[monthIndex + 1];
       </span>
     </div>
 
-    {/* ELAUN LAIN */}
-    <div className="flex items-center justify-between py-0.5">
-      <span className="text-[13px] font-bold text-slate-300">Lain-lain Elaun</span>
-      <span className="text-[13px] font-black text-white">
-        {money(elaunLain)}
-      </span>
-    </div>
-
     {/* ELAUN DOBI */}
     <div className="flex items-center justify-between py-0.5">
       <span className="text-[13px] font-bold text-slate-300">Elaun Dobi</span>
       <span className="text-[13px] font-black text-white">
         {money(elaunDobi)}
+      </span>
+    </div>
+    
+    {/* ELAUN LAIN */}
+    <div className="flex items-center justify-between py-0.5">
+      <span className="text-[13px] font-bold text-slate-300">Lain-lain Elaun</span>
+      <span className="text-[13px] font-black text-white">
+        {money(elaunLain)}
       </span>
     </div>
 
