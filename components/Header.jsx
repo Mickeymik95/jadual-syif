@@ -115,16 +115,17 @@ const otLebihKurang = (() => {
     border
     border-slate-900
     bg-slate-900
-
   "
 >
 
   <div
     className="
+    w-full
       grid
-      grid-cols-[53%_47%]
+      grid-cols-[54%_45.5%]
       gap-0.5
       sm:grid-cols-2
+      mt-0.5
     "
   >
     {/* KERJA NORMAL */}

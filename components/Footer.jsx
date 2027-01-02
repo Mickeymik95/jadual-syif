@@ -33,7 +33,7 @@ export default function Footer({
 </div>
 
       {/* COPYRIGHT + WHATSAPP */}
-      <div className="flex h-[18px] items-center justify-center gap-2">
+      <div className="flex h-4.5 items-center justify-center gap-2">
 
         <span className="
           min-w-0
