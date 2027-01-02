@@ -19,12 +19,12 @@ const DEFAULT_SHIFT_SETTINGS = {
   basic: "0",
 
   shifts: {
-    DS: { ot: "" },
-    "OD DS": { ot: "" },
-    NS: { ot: "" },
-    "OD NS": { ot: "" },
-    "PH DS": { ot: "" },
-    "PH NS": { ot: "" },
+    DS: { ot: "3.5" },
+    "OD DS": { ot: "11.5" },
+    NS: { ot: "3.5" },
+    "OD NS": { ot: "11.5" },
+    "PH DS": { ot: "3.5" },
+    "PH NS": { ot: "3.5" },
   },
 
   allowances: {
