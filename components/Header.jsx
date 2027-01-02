@@ -84,10 +84,17 @@ const otLebihKurang = (() => {
     {/* BULAN + TETAPAN */}
     <div className="mt-1 flex w-full items-center justify-center text-cyan-400">
 
-      {/* NAMA BULAN - KIRI */}
-      <span className="text-cyan-500 text-base font-black tracking-wider">
-        {months[monthIndex]?.label || "BULAN"}
-      </span>
+     {/* NAMA BULAN - KIRI */}
+<span className="
+  text-cyan-400
+  text-base
+  font-black
+  tracking-wider
+  animate-pulse
+  drop-shadow-[0_0_5px_rgba(34,211,238,0.65)]
+">
+  {months[monthIndex]?.label || "BULAN"}
+</span>
 
     </div>
 
